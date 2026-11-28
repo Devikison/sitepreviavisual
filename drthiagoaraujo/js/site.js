@@ -54,18 +54,19 @@
   var burger = doc.querySelector(".burger"), menu = doc.getElementById("menu");
   function fechaMenu() {
     if (!menu || menu.hidden) return;
-    menu.hidden = true; doc.body.classList.remove("menu-open");
+    menu.hidden = true; doc.body.classList.remove("menu-open"); doc.documentElement.classList.remove("menu-open");
     burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Abrir menu");
   }
   if (burger && menu) {
     burger.addEventListener("click", function () {
       if (!menu.hidden) return fechaMenu();
       menu.hidden = false; doc.body.classList.add("menu-open");
-      menu.style.paddingTop = Math.round(topo.getBoundingClientRect().bottom + 14) + "px";
+      doc.documentElement.classList.add("menu-open"); menu.scrollTop = 0;
+      var mx = menu.querySelector(".mn__x"); if (mx) setTimeout(function () { mx.focus({ preventScroll: true }); }, 60);
       burger.setAttribute("aria-expanded", "true"); burger.setAttribute("aria-label", "Fechar menu");
       topo && topo.classList.remove("is-hidden");
     });
-    menu.addEventListener("click", function (e) { if (e.target.closest("a") || e.target === menu) fechaMenu(); });
+    menu.addEventListener("click", function (e) { if (e.target.closest(".mn__x")) { fechaMenu(); burger.focus({ preventScroll: true }); return; } if (e.target.closest("a") || e.target === menu) fechaMenu(); });
     addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { fechaMenu(); burger.focus(); } });
     matchMedia("(min-width: 1081px)").addEventListener("change", fechaMenu);
   }
@@ -309,4 +310,12 @@
     alvoY = Math.max(0, Math.min(root.scrollHeight - innerHeight, alvoY + dy));
   }, { passive: false });
   ["mousedown", "keydown", "touchstart"].forEach(function (ev) { addEventListener(ev, parar, { passive: true }); });
+})();
+
+/* botão flutuante: escondido enquanto o topo da página (hero ou cabeçalho) está na tela */
+(function () {
+  var cta = document.querySelector(".hero, .ph"), raiz = document.documentElement;
+  if (!cta || !("IntersectionObserver" in window)) return;
+  raiz.classList.add("fab-oculto");
+  new IntersectionObserver(function (es) { raiz.classList.toggle("fab-oculto", es[0].isIntersecting); }).observe(cta);
 })();

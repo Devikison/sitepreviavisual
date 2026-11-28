@@ -522,6 +522,21 @@ body.topo-oculto .abas { transform: translateY(calc(-1 * (var(--th) + 12px))); }
   .topo__in.vidro { background: linear-gradient(180deg, rgba(251, 250, 249, .86), rgba(242, 240, 236, .8)); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
 }
 
+
+
 /* faixas de letreiro montadas na emenda entre as seções */
 .fx { margin-block: -28px; }
 @media (max-width: 760px) { .fx { margin-block: -24px; } }
+
+/* menu do celular: barra com X (correção) */
+html.menu-open { overflow: hidden; }
+body.menu-open .topo { visibility: hidden; }
+.mn { padding-top: 0 !important; z-index: 80; }
+.mn__topo { position: sticky; top: 0; z-index: 3; max-width: 520px; margin: 0 auto 14px; padding-top: max(12px, env(safe-area-inset-top)); }
+.mn__barra { width: 100%; }
+.mn__barra .mn__x { display: block; flex: none; margin-left: auto; }
+.mn__barra .marca { min-width: 0; }
+/* botão flutuante só aparece depois que o topo da página sai da tela (não cobre título nem CTA) */
+.fab { transition: opacity .45s ease, visibility .45s ease, transform .5s var(--ease); }
+html.fab-oculto .fab { opacity: 0; visibility: hidden; pointer-events: none; }
+/* fim: menu do celular */
