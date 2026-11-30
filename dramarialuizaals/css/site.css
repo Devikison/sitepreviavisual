@@ -528,6 +528,11 @@ body.topo-oculto .abas { transform: translateY(calc(-1 * (var(--th) + 12px))); }
 .fx { margin-block: -28px; }
 @media (max-width: 760px) { .fx { margin-block: -24px; } }
 
+/* espaço para a foto que o cliente vai enviar (topo e sobre) */
+.foto--escolha .foto-vaga, .hero__foto .foto-vaga { aspect-ratio: auto; width: 100%; height: 100%; border-radius: inherit; border-width: 2px; padding: 28px; }
+.foto--escolha .foto-vaga__t, .hero__foto .foto-vaga__t { font: 700 clamp(1rem, .9rem + .45vw, 1.25rem)/1.25 var(--tit); letter-spacing: .04em; text-transform: uppercase; max-width: 18ch; }
+.foto--escolha .foto-vaga p:last-child, .hero__foto .foto-vaga p:last-child { font-size: 14.5px; max-width: 26ch; }
+
 /* menu do celular: barra com X (correção) */
 html.menu-open { overflow: hidden; }
 body.menu-open .topo { visibility: hidden; }
