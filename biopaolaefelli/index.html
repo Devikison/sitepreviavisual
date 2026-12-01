@@ -53,7 +53,7 @@ body{background:radial-gradient(70% 40% at 50% 0%,rgba(195, 160, 105,.28),transp
 .bio__foto .mono{width:100%;height:100%;border-radius:34px 10px 34px 10px;display:block;box-shadow:0 2px 4px rgba(0,0,0,.08),0 24px 44px -20px rgba(0,0,0,.45)}
 /* ===== acabamento premium (dez/2026) ===== */
 :root { --tit: "Cormorant Garamond", Georgia, serif; --txt: "Poppins", "Segoe UI", system-ui, sans-serif;
-  --r-card: 20px; --r-in: 14px; --fio: rgba(74, 20, 32, .10);
+  --r-card: 20px; --r-in: 14px; --tx-2: #000000; --fio: rgba(74, 20, 32, .10);
   --sh-card: 0 1px 2px rgba(74, 20, 32, .05), 0 18px 40px -30px rgba(74, 20, 32, .30);
   --sh-hover: 0 2px 4px rgba(74, 20, 32, .06), 0 26px 50px -30px rgba(74, 20, 32, .36); }
 body { font-size: clamp(15.5px, .95rem + .15vw, 16.5px); line-height: 1.75; letter-spacing: 0; }
@@ -84,6 +84,8 @@ h3 { letter-spacing: -.005em; line-height: 1.2; }
 .h1t .l { display: table; }
 @media (max-width: 899px) { .hero h1 .l { margin-inline: auto; } .form > h2, .form > h2 + p { text-align: center; } .bloco__box h3 { text-align: center; } }
 .ph__marca { display: none !important; }
+main .lead, main li, .campo label, .bio__frase { color: #000 !important; }
+main .fim li, main .fim .lead, .tx-claro li { color: inherit !important; }
 @media (min-width: 900px) {
   .hero h1 .h1t { font-size: min(clamp(2.6rem, 1.4rem + 3.6vw, 4.6rem), calc(var(--hcol, 560px) / (var(--ch) * 0.44))) !important; }
   .h1t .l { white-space: nowrap; }
