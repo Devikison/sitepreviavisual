@@ -560,6 +560,14 @@ h3 { letter-spacing: -.005em; line-height: 1.2; }
 .qa summary { font-weight: 600; }
 .qa, .lp { border-radius: var(--r-in) !important; box-shadow: var(--sh-card) !important; }
 .lp .tile { color: rgba(74, 20, 32, .85) !important; }
+.hero h1 { max-width: none !important; }
+.h1t { display: block; }
+.h1t .l { display: table; }
+@media (max-width: 899px) { .hero h1 .l { margin-inline: auto; } }
+@media (min-width: 900px) {
+  .hero h1 .h1t { font-size: min(clamp(2.6rem, 1.4rem + 3.6vw, 4.6rem), calc(var(--hcol, 560px) / (var(--ch) * 0.44))) !important; }
+  .h1t .l { white-space: nowrap; }
+}
 
 /* menu do celular: barra com X (correção) */
 html.menu-open { overflow: hidden; }
