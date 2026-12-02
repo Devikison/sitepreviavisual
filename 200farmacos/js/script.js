@@ -68,7 +68,7 @@ const faixa = document.getElementById("faixa-topo");
 new IntersectionObserver(([marca]) => faixa.classList.toggle("slim", !marca.isIntersecting))
   .observe(document.getElementById("topo-marca"));
 
-// Bônus: lado a lado no computador (CSS) e baralho de arrastar no celular
+// Bônus: 2 x 2 no computador (CSS) e baralho de arrastar no celular
 const leque = document.getElementById("leque");
 const bonus = [...leque.querySelectorAll(".bcard")];
 const pontos = document.querySelectorAll(".leque-pontos i");
@@ -87,7 +87,7 @@ document.querySelectorAll("[data-leque]").forEach((b) =>
   b.addEventListener("click", () => mostrarBonus(bonusAtual + Number(b.dataset.leque), true))
 );
 
-const baralho = matchMedia("(max-width: 1199.98px)");
+const baralho = matchMedia("(max-width: 1023.98px)");
 let toque = null;
 leque.addEventListener("pointerdown", (e) => {
   if (baralho.matches && e.isPrimary) toque = { x: e.clientX, id: e.pointerId, dx: 0 };
@@ -124,6 +124,8 @@ let rolando = false, alvo = 0, posicao = 0, ultimo = 0;
 const pararRolagem = () => (rolando = false);
 const passo = (agora) => {
   if (!rolando) return;
+  // a página foi movida por fora (barra arrastada, setinhas): solta o controle
+  if (Math.abs(scrollY - posicao) > 4) return pararRolagem();
   const dt = Math.min((agora - ultimo) / 1000, 0.05);
   ultimo = agora;
   posicao += (alvo - posicao) * (1 - Math.exp(-8 * dt));
@@ -149,3 +151,24 @@ addEventListener("wheel", (e) => {
 // teclado, barra de rolagem e cliques em links assumem o controle na hora
 addEventListener("keydown", pararRolagem);
 addEventListener("pointerdown", pararRolagem);
+
+// Barra de rolagem do celular
+const barra = document.getElementById("barra-mobile");
+if (matchMedia("(max-width: 1023.98px) and (pointer: coarse)").matches) {
+  let sumir, agendado = false;
+  const desenhar = () => {
+    agendado = false;
+    const total = document.documentElement.scrollHeight, trilha = barra.clientHeight;
+    const alt = Math.max(44, (trilha * innerHeight) / total);
+    const p = Math.min(1, Math.max(0, scrollY / (total - innerHeight)));
+    barra.style.setProperty("--alt", alt + "px");
+    barra.style.setProperty("--y", p * (trilha - alt) + "px");
+  };
+  addEventListener("scroll", () => {
+    if (!agendado) requestAnimationFrame(desenhar);
+    agendado = true;
+    barra.classList.add("on");
+    clearTimeout(sumir);
+    sumir = setTimeout(() => barra.classList.remove("on"), 900);
+  }, { passive: true });
+}
