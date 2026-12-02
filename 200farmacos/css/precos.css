@@ -1,11 +1,12 @@
 /* Botão padrão da página (modelo do card de preço) */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:64px;width:100%;max-width:28rem;padding:.6rem 1.4rem;border:3px solid var(--cta-borda);border-radius:39px;background:linear-gradient(90deg,var(--cta-a),var(--cta-b) 50%,var(--cta-a));color:#fff;font-size:clamp(15px,4.2vw,18px);font-weight:600;line-height:1.2;text-align:center;text-wrap:balance;box-shadow:0 10px 24px -8px rgb(var(--cta-sombra)/.55);transition:transform .15s,box-shadow .15s,filter .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:64px;width:100%;max-width:28rem;padding:.6rem 1.4rem;border:3px solid var(--cta-borda);border-radius:39px;background:linear-gradient(90deg,var(--cta-a),var(--cta-b) 50%,var(--cta-a));color:#fff;font-size:clamp(14px,4.2vw,18px);font-weight:600;line-height:1.2;text-align:center;white-space:nowrap;box-shadow:0 10px 24px -8px rgb(var(--cta-sombra)/.55);transition:transform .15s,box-shadow .15s,filter .15s}
 .btn svg{width:20px;height:20px;flex:none}
 .btn:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 16px 30px -8px rgb(var(--cta-sombra)/.6)}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible,.item:focus-visible{outline:3px solid #f3b63f;outline-offset:3px}
-.btn-claro{background:#fff;color:var(--cta-a);border-color:var(--cta-b);box-shadow:none}
-.btn-claro:hover{background:#e6f7f0;box-shadow:none;filter:none}
+/* Plano Básico: cor cheia e legível, porém mais discreta que a do Completo */
+.btn-basico{background:#2f6b70;border-color:#24575b;box-shadow:none}
+.btn-basico:hover{background:#275c61;box-shadow:none;filter:none}
 
 .bg-petrol .btn{border-color:#7fe0b8}
 /* Cards de preço */
@@ -31,15 +32,22 @@
 .bonus{margin-top:14px;padding-top:14px;border-top:1px dashed #a9d6c5}
 .bonus .item{font-weight:600;color:var(--petrol)}
 .bonus .item>svg:first-child{color:#a86b00}
-.plano-pe{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:0 6px}
+.plano-pe{display:flex;flex-direction:column;gap:16px;padding:0 6px}
 .plano-preco{flex:none}
 .plano-preco small{display:block;font-size:14px;color:var(--muted-foreground)}
 .plano-preco s{text-decoration-thickness:1.5px}
 .plano-preco strong{display:block;font-size:38px;font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--petrol)}
 .plano-preco em{display:block;margin-top:2px;font-style:normal;font-size:13px;font-weight:700;color:var(--success)}
-.plano-pe .btn{flex:1 1 150px;width:auto;font-size:16px;padding-inline:1rem}
+.plano-pe .btn{max-width:none;padding-inline:.75rem;font-size:clamp(14px,4vw,17px)}
+.plano-destaque .btn{min-height:70px;font-size:clamp(16px,4.8vw,20px);font-weight:700}
+/* janela de oferta: texto longo em uma linha só */
+#upgrade .btn{gap:.5rem;padding-inline:.4rem;font-size:clamp(11px,3.35vw,14.5px);letter-spacing:-.01em}
+#upgrade .btn svg{width:17px;height:17px}
+@media (max-width:359px){#upgrade .btn svg{display:none}.plano-pe .btn{gap:.5rem;font-size:13px}.plano-destaque .btn{font-size:15px}}
+@media (min-width:768px) and (max-width:860px){.plano-pe .btn{gap:.5rem;font-size:15px}.plano-destaque .btn{font-size:17.5px}}
+[data-checkout=basico]{text-wrap:balance}
 @media (min-width:768px){.plano-destaque{transform:scale(1.03)}}
-@media (max-width:420px){.plano{padding:18px}.plano-destaque{padding-top:32px}.plano-caixa{padding:16px}.plano-pe .btn{flex-basis:100%}}
+@media (max-width:420px){.plano{padding:18px}.plano-destaque{padding-top:32px}.plano-caixa{padding:16px}}
 @media (prefers-reduced-motion:reduce){.btn,.item .dica{transition:none}.btn:hover{transform:none}}
 
 /* Seta sob a pílula "92%": aponta para baixo no celular e para a direita no
