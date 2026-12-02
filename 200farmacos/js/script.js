@@ -1,9 +1,9 @@
 // LINKS DE CHECKOUT: cole os novos links entre as aspas.
 // Enquanto estiver vazio, o botão aparece normalmente mas não leva a lugar nenhum.
 const LINKS = {
-  basico: "",              // Plano Básico, US$4.90
-  completo: "",            // Plano Completo, US$9.90
-  completoComDesconto: "", // Plano Completo na janela de oferta, US$7.90
+  basico: "",              // Plano Básico, US$5
+  completo: "",            // Plano Completo, US$10
+  completoComDesconto: "", // Plano Completo na janela de oferta, US$8
 };
 
 document.querySelectorAll("[data-checkout]").forEach((a) => {
