@@ -118,5 +118,6 @@ leque.addEventListener("pointercancel", soltar);
 new IntersectionObserver(([e], obs) => {
   if (!e.isIntersecting) return;
   leque.classList.remove("fechado");
+  leque.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
   obs.disconnect();
 }, { threshold: 0.2 }).observe(leque);
