@@ -23,10 +23,7 @@ perguntas.forEach((b) =>
   b.addEventListener("click", () => {
     const abrir = b.getAttribute("aria-expanded") !== "true";
     perguntas.forEach((o) => {
-      const aberta = o === b && abrir;
-      o.setAttribute("aria-expanded", aberta);
-      o.nextElementSibling.hidden = !aberta;
-      o.querySelector("svg").classList.toggle("rotate-180", aberta);
+      o.setAttribute("aria-expanded", o === b && abrir);
     });
   })
 );
@@ -121,3 +118,35 @@ new IntersectionObserver(([e], obs) => {
   leque.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
   obs.disconnect();
 }, { threshold: 0.2 }).observe(leque);
+
+// Rolagem suave com a roda do mouse, só no computador
+const suave = matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+let rolando = false, alvo = 0, posicao = 0, ultimo = 0;
+const pararRolagem = () => (rolando = false);
+const passo = (agora) => {
+  if (!rolando) return;
+  const dt = Math.min((agora - ultimo) / 1000, 0.05);
+  ultimo = agora;
+  posicao += (alvo - posicao) * (1 - Math.exp(-8 * dt));
+  if (Math.abs(alvo - posicao) < 0.5) {
+    posicao = alvo;
+    rolando = false;
+  }
+  scrollTo({ top: posicao, behavior: "instant" });
+  if (rolando) requestAnimationFrame(passo);
+};
+addEventListener("wheel", (e) => {
+  if (!suave.matches || e.ctrlKey || e.shiftKey || !upgrade.hidden || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  e.preventDefault();
+  const delta = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
+  if (!rolando) alvo = posicao = scrollY;
+  alvo = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, alvo + delta));
+  if (!rolando) {
+    rolando = true;
+    ultimo = performance.now();
+    requestAnimationFrame(passo);
+  }
+}, { passive: false });
+// teclado, barra de rolagem e cliques em links assumem o controle na hora
+addEventListener("keydown", pararRolagem);
+addEventListener("pointerdown", pararRolagem);

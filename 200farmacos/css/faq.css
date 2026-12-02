@@ -1,0 +1,30 @@
+/* Perguntas frequentes: abre e fecha no mesmo tempo e na mesma curva */
+.faq{--faq-tempo:.6s;--faq-curva:cubic-bezier(.45,0,.2,1);display:grid;gap:14px;max-width:780px;margin:36px auto 0}
+.faq-item{border:2px solid var(--border);border-radius:26px;background:#fff;box-shadow:0 12px 28px -20px rgb(7 59 63/.5);transition:border-color var(--faq-tempo) var(--faq-curva),box-shadow var(--faq-tempo) var(--faq-curva),background-color var(--faq-tempo) var(--faq-curva)}
+.faq-item:has([aria-expanded=true]){border-color:var(--primary);background:linear-gradient(180deg,#eaf8f2,#fff);box-shadow:0 24px 44px -24px rgb(7 90 80/.6)}
+.faq-item button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:16px 18px 16px 26px;border-radius:24px;text-align:left;cursor:pointer}
+.faq-item button>span:first-child{font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--petrol)}
+.faq-icone{display:flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--secondary);color:var(--primary);transition:background-color var(--faq-tempo) var(--faq-curva),color var(--faq-tempo) var(--faq-curva),transform var(--faq-tempo) var(--faq-curva)}
+.faq-icone svg{width:22px;height:22px}
+[aria-expanded=true]>.faq-icone{background:var(--cta-b);color:#fff;transform:rotate(180deg)}
+@media (hover:hover){
+  .faq-item:hover{border-color:#8fcdb9}
+  .faq-item:has([aria-expanded=true]):hover{border-color:var(--primary)}
+  .faq-item button[aria-expanded=false]:hover .faq-icone{background:#c3e9db}
+}
+.faq-item button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.faq-resp{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--faq-tempo) var(--faq-curva),visibility var(--faq-tempo)}
+.faq-resp>div{min-height:0;overflow:hidden}
+.faq-resp p{padding:2px 26px 26px;font-size:16px;line-height:1.6;color:var(--muted-foreground);opacity:0;transition:opacity var(--faq-tempo) var(--faq-curva)}
+[aria-expanded=true]+.faq-resp{grid-template-rows:1fr;visibility:visible}
+[aria-expanded=true]+.faq-resp p{opacity:1}
+@media (max-width:640px){
+  .faq-item{border-radius:22px}
+  .faq-item button{min-height:70px;padding:14px 14px 14px 18px;gap:12px}
+  .faq-item button>span:first-child{font-size:16px}
+  .faq-icone{width:40px;height:40px}
+  .faq-resp p{padding:0 18px 20px;font-size:15px}
+}
+/* Links internos deslizam até o destino no computador */
+@media (min-width:1024px) and (hover:hover) and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.faq{--faq-tempo:0s}}

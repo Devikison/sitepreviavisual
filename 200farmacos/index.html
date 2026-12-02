@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="css/paleta.css"/>
 <link rel="stylesheet" href="css/faixa.css"/>
 <link rel="stylesheet" href="css/bonus.css"/>
+<link rel="stylesheet" href="css/faq.css"/>
 </head>
 <body>
 <main class="min-h-screen bg-background font-sans text-foreground antialiased">
@@ -246,21 +247,27 @@
 <p class="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">Você tem 7 dias para acessar o material e decidir se ele faz sentido para sua rotina. Se não ficar satisfeito, basta solicitar seu reembolso.</p></div></section>
 
 <section class="bg-muted px-4 py-14 sm:px-6">
-<div class="mx-auto max-w-2xl">
+<div class="mx-auto max-w-4xl">
 <h2 class="text-center text-xl font-black tracking-tight sm:text-2xl">Perguntas Frequentes</h2>
-<div class="mt-8 space-y-3">
-<div class="overflow-hidden rounded-2xl bg-white ring-1 ring-border">
-<button type="button" data-faq class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left" aria-expanded="true"><span class="text-sm font-bold">O material é indicado apenas para estudantes?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-5 w-5 shrink-0 text-primary transition-transform rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-<p class="px-5 pb-4 text-sm leading-relaxed text-muted-foreground">Não. Os +200 Mapas Mentais de Fármacos foram pensados tanto para estudantes de cursos da saúde quanto para profissionais que desejam revisar conceitos farmacológicos. O material tem finalidade educativa e não substitui bulas, protocolos ou referências clínicas atualizadas.</p></div>
-<div class="overflow-hidden rounded-2xl bg-white ring-1 ring-border">
-<button type="button" data-faq class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left" aria-expanded="false"><span class="text-sm font-bold">Como vou receber o material após a compra?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-5 w-5 shrink-0 text-primary transition-transform" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-<p hidden class="px-5 pb-4 text-sm leading-relaxed text-muted-foreground">Após a confirmação do pagamento, você receberá as instruções para acessar os arquivos digitais em PDF pelo método de entrega informado no checkout.</p></div>
-<div class="overflow-hidden rounded-2xl bg-white ring-1 ring-border">
-<button type="button" data-faq class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left" aria-expanded="false"><span class="text-sm font-bold">Posso acessar pelo celular ou imprimir?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-5 w-5 shrink-0 text-primary transition-transform" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-<p hidden class="px-5 pb-4 text-sm leading-relaxed text-muted-foreground">Sim. Os materiais serão disponibilizados em PDF, compatíveis com celular, tablet e computador. As páginas também poderão ser impressas em formato A4 para uso pessoal.</p></div>
-<div class="overflow-hidden rounded-2xl bg-white ring-1 ring-border">
-<button type="button" data-faq class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left" aria-expanded="false"><span class="text-sm font-bold">Qual é a diferença entre o Plano Básico e o Completo?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-5 w-5 shrink-0 text-primary transition-transform" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-<p hidden class="px-5 pb-4 text-sm leading-relaxed text-muted-foreground">O Plano Básico inclui os +200 Mapas Mentais de Fármacos. O Plano Completo inclui o mesmo material principal, além dos quatro bônus exclusivos: Atlas Ilustrado de Classes Farmacológicas, 100 Flashcards, Guia de Interações Medicamentosas e +100 Casos Clínicos Comentados.</p></div></div></div></section>
+<div class="faq">
+<div class="faq-item">
+<button type="button" data-faq id="faq-p1" aria-controls="faq-r1" aria-expanded="true"><span>O material é indicado apenas para estudantes?</span><span class="faq-icone"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<div class="faq-resp" id="faq-r1" role="region" aria-labelledby="faq-p1"><div><p>Não. Os +200 Mapas Mentais de Fármacos foram pensados tanto para estudantes de cursos da saúde quanto para profissionais que desejam revisar conceitos farmacológicos. O material tem finalidade educativa e não substitui bulas, protocolos ou referências clínicas atualizadas.</p></div></div>
+</div>
+<div class="faq-item">
+<button type="button" data-faq id="faq-p2" aria-controls="faq-r2" aria-expanded="false"><span>Como vou receber o material após a compra?</span><span class="faq-icone"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<div class="faq-resp" id="faq-r2" role="region" aria-labelledby="faq-p2"><div><p>Após a confirmação do pagamento, você receberá as instruções para acessar os arquivos digitais em PDF pelo método de entrega informado no checkout.</p></div></div>
+</div>
+<div class="faq-item">
+<button type="button" data-faq id="faq-p3" aria-controls="faq-r3" aria-expanded="false"><span>Posso acessar pelo celular ou imprimir?</span><span class="faq-icone"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<div class="faq-resp" id="faq-r3" role="region" aria-labelledby="faq-p3"><div><p>Sim. Os materiais serão disponibilizados em PDF, compatíveis com celular, tablet e computador. As páginas também poderão ser impressas em formato A4 para uso pessoal.</p></div></div>
+</div>
+<div class="faq-item">
+<button type="button" data-faq id="faq-p4" aria-controls="faq-r4" aria-expanded="false"><span>Qual é a diferença entre o Plano Básico e o Completo?</span><span class="faq-icone"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<div class="faq-resp" id="faq-r4" role="region" aria-labelledby="faq-p4"><div><p>O Plano Básico inclui os +200 Mapas Mentais de Fármacos. O Plano Completo inclui o mesmo material principal, além dos quatro bônus exclusivos: Atlas Ilustrado de Classes Farmacológicas, 100 Flashcards, Guia de Interações Medicamentosas e +100 Casos Clínicos Comentados.</p></div></div>
+</div>
+</div>
+</div></section>
 
 <footer class="bg-petrol px-4 py-10 sm:px-6">
 <div class="mx-auto max-w-3xl text-center">

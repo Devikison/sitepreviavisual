@@ -15,3 +15,10 @@
 }
 .titulo-cor{color:var(--primary)}
 .bg-primary\/15{background-color:rgb(40 200 155/.2)}
+
+/* Pílulas douradas: metal escovado discreto, com um brilho lento passando */
+.bg-gold,.plano-selo{overflow:hidden;border:1px solid #b98a2e;background:linear-gradient(110deg,#cfa043 0%,#eccb78 24%,#fff0bd 48%,#efcf7d 66%,#cda04a 100%);color:#2e1f00;text-shadow:0 1px 0 rgb(255 248 220/.55);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 -1px 0 rgb(140 95 15/.25),0 8px 18px -10px rgb(130 90 10/.75)}
+.bg-gold{position:relative}
+.bg-gold::after,.plano-selo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.6),transparent);transform:translateX(-120%);animation:brilho-ouro 6s ease-in-out infinite;pointer-events:none}
+@keyframes brilho-ouro{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(340%)}}
+@media (prefers-reduced-motion:reduce){.bg-gold::after,.plano-selo::after{animation:none}}
