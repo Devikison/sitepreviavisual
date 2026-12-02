@@ -68,7 +68,7 @@ const faixa = document.getElementById("faixa-topo");
 new IntersectionObserver(([marca]) => faixa.classList.toggle("slim", !marca.isIntersecting))
   .observe(document.getElementById("topo-marca"));
 
-// Bônus: leque no computador (CSS) e baralho de arrastar no celular
+// Bônus: lado a lado no computador (CSS) e baralho de arrastar no celular
 const leque = document.getElementById("leque");
 const bonus = [...leque.querySelectorAll(".bcard")];
 const pontos = document.querySelectorAll(".leque-pontos i");
@@ -81,7 +81,7 @@ const mostrarBonus = (n, avisar) => {
     document.getElementById("leque-status").textContent =
       "Bônus " + (bonusAtual + 1) + " de " + bonus.length + ": " + bonus[bonusAtual].querySelector("h3").textContent;
 };
-leque.classList.add("ativo", "fechado");
+leque.classList.add("ativo");
 mostrarBonus(0);
 document.querySelectorAll("[data-leque]").forEach((b) =>
   b.addEventListener("click", () => mostrarBonus(bonusAtual + Number(b.dataset.leque), true))
@@ -111,13 +111,12 @@ const soltar = (e) => {
 leque.addEventListener("pointerup", soltar);
 leque.addEventListener("pointercancel", soltar);
 
-// Abre o leque quando a seção aparece na tela
+// Carrega as fotos dos bônus quando a seção se aproxima (evita piscar ao girar o baralho)
 new IntersectionObserver(([e], obs) => {
   if (!e.isIntersecting) return;
-  leque.classList.remove("fechado");
   leque.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
   obs.disconnect();
-}, { threshold: 0.2 }).observe(leque);
+}, { rootMargin: "400px" }).observe(leque);
 
 // Rolagem suave com a roda do mouse, só no computador
 const suave = matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
