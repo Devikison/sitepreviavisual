@@ -172,3 +172,58 @@ if (matchMedia("(max-width: 1023.98px) and (pointer: coarse)").matches) {
     sumir = setTimeout(() => barra.classList.remove("on"), 900);
   }, { passive: true });
 }
+
+// Carrossel dos mapas: arrastar com mouse ou dedo, em laço infinito
+const carrossel = document.querySelector(".marquee");
+const trilho = carrossel.querySelector(".marquee-track");
+const anima = trilho.getAnimations()[0];
+if (anima) {
+  let pega = null, vel = 0, quadro = 0;
+  const duracao = () => anima.effect.getComputedTiming().duration;
+  const mover = (dx) => {
+    const d = duracao();
+    const t = (Number(anima.currentTime) - (dx / (trilho.offsetWidth / 2)) * d) % d;
+    anima.currentTime = t < 0 ? t + d : t;
+  };
+  const inercia = (antes) => {
+    quadro = requestAnimationFrame((agora) => {
+      mover(vel * Math.min(agora - antes, 40));
+      vel *= 0.94;
+      if (Math.abs(vel) > 0.05) inercia(agora);
+      else anima.play();
+    });
+  };
+  carrossel.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button > 0) return;
+    cancelAnimationFrame(quadro);
+    anima.pause();
+    vel = 0;
+    pega = { id: e.pointerId, x: e.clientX, t: e.timeStamp };
+    carrossel.setPointerCapture(e.pointerId);
+    carrossel.classList.add("arrastando");
+  });
+  carrossel.addEventListener("pointermove", (e) => {
+    if (!pega || e.pointerId !== pega.id) return;
+    const dx = e.clientX - pega.x, dt = Math.max(1, e.timeStamp - pega.t);
+    if (!dx) return;
+    vel = 0.7 * (dx / dt) + 0.3 * vel;
+    pega.x = e.clientX;
+    pega.t = e.timeStamp;
+    mover(dx);
+  });
+  const largar = (e) => {
+    if (!pega || e.pointerId !== pega.id) return;
+    if (e.timeStamp - pega.t > 90) vel = 0;
+    pega = null;
+    carrossel.classList.remove("arrastando");
+    inercia(performance.now());
+  };
+  carrossel.addEventListener("pointerup", largar);
+  carrossel.addEventListener("pointercancel", largar);
+  carrossel.addEventListener("lostpointercapture", largar);
+}
+new IntersectionObserver(([e], obs) => {
+  if (!e.isIntersecting) return;
+  trilho.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
+  obs.disconnect();
+}, { rootMargin: "300px" }).observe(carrossel);
