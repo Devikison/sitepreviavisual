@@ -227,3 +227,19 @@ new IntersectionObserver(([e], obs) => {
   trilho.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
   obs.disconnect();
 }, { rootMargin: "300px" }).observe(carrossel);
+
+// Proteção das imagens: sem menu do botão direito, arrastar ou copiar.
+// Só cancela a ação do navegador (não usa stopPropagation), então pixel, GTM
+// e outros rastreadores continuam recebendo todos os eventos.
+const temImagem = (e) =>
+  e.target.closest?.("img, .marquee, .bcard-foto") ||
+  document.elementsFromPoint(e.clientX, e.clientY).some((x) => x.tagName === "IMG");
+document.addEventListener("contextmenu", (e) => temImagem(e) && e.preventDefault());
+document.addEventListener("dragstart", (e) => e.target.closest?.("img") && e.preventDefault());
+document.addEventListener("copy", (e) => {
+  const s = getSelection();
+  if (s.rangeCount && s.getRangeAt(0).cloneContents().querySelector("img")) {
+    e.preventDefault();
+    e.clipboardData.setData("text/plain", s.toString());
+  }
+});
