@@ -4,7 +4,7 @@
   --card:#fff; --card-foreground:#12363a; --popover:#fff; --popover-foreground:#12363a;
   --primary:#09756d; --primary-foreground:#f7fffc;      /* verde-água clínico: ícones, selos, destaques */
   --secondary:#dff4ec; --secondary-foreground:#0d4a47;  /* menta: fundos de seção e cartões */
-  --muted:#eff9f5; --muted-foreground:#49636a;
+  --muted:#eff9f5; --muted-foreground:#000;
   --accent:#dff4ec; --accent-foreground:#0d4a47;
   --border:#d0e8df; --input:#d0e8df; --ring:#09756d;
   --petrol:#073b3f; --petrol-foreground:#effbf6;        /* verde-petróleo: faixas escuras, rodapé, títulos */
@@ -22,3 +22,7 @@
 .bg-gold::after,.plano-selo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.6),transparent);transform:translateX(-120%);animation:brilho-ouro 6s ease-in-out infinite;pointer-events:none}
 @keyframes brilho-ouro{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(340%)}}
 @media (prefers-reduced-motion:reduce){.bg-gold::after,.plano-selo::after{animation:none}}
+
+/* Textos de leitura: preto puro, sem transparência (branco puro nos fundos escuros) */
+.text-muted-foreground,main li,#upgrade li,.item,.item:hover,.item[aria-expanded=true],.bonus .item,.pil-prova span{color:#000}
+footer p,footer a,footer div{color:#fff!important}
