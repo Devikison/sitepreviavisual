@@ -1,9 +1,9 @@
 // LINKS DE CHECKOUT: cole os novos links entre as aspas.
 // Enquanto estiver vazio, o botão aparece normalmente mas não leva a lugar nenhum.
 const LINKS = {
-  basico: "",              // Plano Básico, R$10,00
-  completo: "",            // Plano Completo, R$27,90
-  completoComDesconto: "", // Plano Completo na janela de oferta, R$19,90
+  basico: "",              // Plano Básico, US$4.90
+  completo: "",            // Plano Completo, US$9.90
+  completoComDesconto: "", // Plano Completo na janela de oferta, US$7.90
 };
 
 document.querySelectorAll("[data-checkout]").forEach((a) => {
@@ -79,7 +79,7 @@ const mostrarBonus = (n, avisar) => {
   pontos.forEach((p, i) => p.classList.toggle("on", i === bonusAtual));
   if (avisar)
     document.getElementById("leque-status").textContent =
-      "Bônus " + (bonusAtual + 1) + " de " + bonus.length + ": " + bonus[bonusAtual].querySelector("h3").textContent;
+      "Bono " + (bonusAtual + 1) + " de " + bonus.length + ": " + bonus[bonusAtual].querySelector("h3").textContent;
 };
 leque.classList.add("ativo");
 mostrarBonus(0);
