@@ -42,9 +42,9 @@
 @media (max-width:420px){.plano{padding:18px}.plano-destaque{padding-top:32px}.plano-caixa{padding:16px}.plano-pe .btn{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.btn,.item .dica{transition:none}.btn:hover{transform:none}}
 
-/* Seta sob a pílula "92%": aponta para baixo no celular e para a esquerda no
-   computador (para a direita, troque 90deg por -90deg). Movimento lento. */
+/* Seta sob a pílula "92%": aponta para baixo no celular e para a direita no
+   computador. Movimento lento. */
 .plano>div>svg.lucide-arrow-down{animation:seta-apontar 2.6s ease-in-out infinite}
-@media (min-width:768px){.plano>div>svg.lucide-arrow-down{rotate:90deg}}
+@media (min-width:768px){.plano>div>svg.lucide-arrow-down{rotate:-90deg}}
 @keyframes seta-apontar{0%,100%{transform:translateY(-4px)}50%{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.plano>div>svg.lucide-arrow-down{animation:none}}
