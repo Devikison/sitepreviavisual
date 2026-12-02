@@ -19,7 +19,6 @@
   .bcard{flex-direction:row;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
   .bcard-foto{flex:0 0 40%;aspect-ratio:auto}
   .bcard-foto img{position:absolute;inset:0}
-  .bcard:nth-child(4) img{object-position:62% 50%}
   .bcard-texto{padding:20px 24px}
   .bcard h3{font-size:1.2rem}
   .bcard-texto>p{font-size:14.5px;line-height:1.48}
@@ -48,7 +47,7 @@
   .leque.ativo .bcard .bcard-preco{margin:auto 0 0;padding-top:10px;font-size:14px}
   .leque.ativo .bcard-preco::before{left:16px;right:16px;margin-top:-10px}
   .leque.ativo .bcard-preco strong{padding:.45rem .85rem;font-size:13px}
-  .leque.ativo .bcard:nth-child(2) img{object-position:50% 0}
+  .leque.ativo .bcard:nth-child(2) img{object-position:50% 38%}
   .leque.ativo .bcard-num{left:10px;bottom:8px;padding:.4rem .7rem;font-size:12px}
   /* pontinhos e, abaixo deles, as setas */
   .leque-area{display:flex;flex-direction:column}
@@ -68,3 +67,6 @@
 .leque-pontos i{width:8px;height:8px;border-radius:99px;background:#a9d6c5;transition:width .3s,background-color .3s}
 .leque-pontos i.on{width:24px;background:var(--cta-b)}
 @media (prefers-reduced-motion:reduce){.bcard,.bcard-foto img,.leque.ativo .bcard,.leque-pontos i{transition:none!important}}
+
+/* prévias dos mapas: proporção das imagens, sem cortar as bordas */
+.marquee-track>div{aspect-ratio:896/1200}
