@@ -8,7 +8,9 @@
 .btn-basico{background:#2f6b70;border-color:#24575b;box-shadow:none}
 .btn-basico:hover{background:#275c61;box-shadow:none;filter:none}
 
-.bg-petrol .btn{border-color:#7fe0b8}
+/* faixa escura: azul da Apple */
+.bg-petrol .btn{background:#0071e3;border-color:#0071e3;box-shadow:0 12px 26px -10px rgb(0 60 140/.8)}
+.bg-petrol .btn:hover{background:#0077ed;border-color:#0077ed;filter:none}
 /* Cards de preço */
 .planos{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;margin-top:52px}
 @media (min-width:768px){.planos{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:start}}
