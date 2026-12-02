@@ -52,7 +52,7 @@
 
 /* Seta sob a pílula "92%": aponta para baixo no celular e para a direita no
    computador. Movimento lento. */
-.plano>div>svg.lucide-arrow-down{animation:seta-apontar 2.6s ease-in-out infinite}
-@media (min-width:768px){.plano>div>svg.lucide-arrow-down{rotate:-90deg}}
+.plano>div>svg.seta{animation:seta-apontar 2.6s ease-in-out infinite}
+@media (min-width:768px){.plano>div>svg.seta{rotate:-90deg}}
 @keyframes seta-apontar{0%,100%{transform:translateY(-4px)}50%{transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){.plano>div>svg.lucide-arrow-down{animation:none}}
+@media (prefers-reduced-motion:reduce){.plano>div>svg.seta{animation:none}}

@@ -55,15 +55,19 @@
   .leque.ativo .bcard-preco strong{padding:.45rem .85rem;font-size:13px}
   .leque.ativo .bcard:nth-child(2) img{object-position:50% 0}
   .leque.ativo .bcard-num{left:10px;bottom:8px;padding:.4rem .7rem;font-size:12px}
-  /* setas nas laterais da foto */
-  .leque.ativo~.leque-nav{position:absolute;z-index:6;top:0;left:50%;display:flex;justify-content:space-between;width:min(384px,100%);translate:-50% 0;pointer-events:none}
-  .leque.ativo~.leque-nav button{margin-top:calc(min(340px,86vw - 28px)*.3125 - 24px);pointer-events:auto;box-shadow:0 8px 18px -8px rgb(7 59 63/.7)}
+  /* pontinhos e, abaixo deles, as setas */
+  .leque-area{display:flex;flex-direction:column}
+  .leque.ativo{width:100%}
+  .leque.ativo~.leque-nav{display:flex;order:3;justify-content:center;gap:22px;margin-top:12px}
+  .leque.ativo~.leque-nav button{box-shadow:0 8px 18px -10px rgb(7 59 63/.7)}
   .leque.ativo~.leque-pontos{display:flex;justify-content:center}
 }
 .leque-nav button{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:2px solid var(--cta-b);border-radius:50%;background:#fff;color:var(--cta-a);transition:background-color .15s,color .15s,transform .15s}
 .leque-nav button svg{width:22px;height:22px}
 @media (hover:hover){.leque-nav button:hover{background:var(--cta-a);color:#fff}}
 .leque-nav button:active{transform:scale(.94);background:var(--cta-a);color:#fff}
+/* telas baixas: foto menor para as setas continuarem à vista */
+@media (max-width:1199.98px) and (max-height:680px){.leque.ativo .bcard-foto{aspect-ratio:2/1}}
 .leque-nav button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .leque-pontos{gap:8px}
 .leque-pontos i{width:8px;height:8px;border-radius:99px;background:#a9d6c5;transition:width .3s,background-color .3s}
