@@ -1,0 +1,18 @@
+/* PALETA DO SITE: verde farmácia. Para mudar uma cor, altere só aqui. */
+:root{
+  --background:#fbfefd; --foreground:#12363a;
+  --card:#fff; --card-foreground:#12363a; --popover:#fff; --popover-foreground:#12363a;
+  --primary:#09756d; --primary-foreground:#f7fffc;      /* verde-água clínico: ícones, selos, destaques */
+  --secondary:#dff4ec; --secondary-foreground:#0d4a47;  /* menta: fundos de seção e cartões */
+  --muted:#eff9f5; --muted-foreground:#49636a;
+  --accent:#dff4ec; --accent-foreground:#0d4a47;
+  --border:#d0e8df; --input:#d0e8df; --ring:#09756d;
+  --petrol:#073b3f; --petrol-foreground:#effbf6;        /* verde-petróleo: faixas escuras, rodapé, títulos */
+  --gold:#ffc65c; --gold-foreground:#3a2700;            /* âmbar: só selos e bônus */
+  --success:#0b7d4f;
+  --cta-a:#06734f; --cta-b:#0a8358; --cta-borda:#03553c; --cta-sombra:4 85 60; /* botões de compra */
+}
+.faixa-topo{background:var(--petrol)}
+.faixa-topo #data-hoje{color:var(--gold);font-weight:700}
+.titulo-cor{color:var(--primary)}
+.bg-primary\/15{background-color:rgb(40 200 155/.2)}
