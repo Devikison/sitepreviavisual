@@ -48,3 +48,20 @@ upgrade.querySelector("[data-fundo]").addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") mostrarUpgrade(false);
 });
+
+// Dicas dos itens dos cards: abrem ao passar o mouse ou tocar, uma por vez
+const itens = document.querySelectorAll("button.item");
+const fecharDicas = (menos) =>
+  itens.forEach((i) => i !== menos && i.setAttribute("aria-expanded", "false"));
+itens.forEach((i) =>
+  i.addEventListener("click", () => {
+    fecharDicas(i);
+    i.setAttribute("aria-expanded", i.getAttribute("aria-expanded") !== "true");
+  })
+);
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("button.item")) fecharDicas();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fecharDicas();
+});
