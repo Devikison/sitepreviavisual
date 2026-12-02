@@ -56,3 +56,10 @@
 @media (min-width:768px){.plano>div>svg.seta{rotate:-90deg}}
 @keyframes seta-apontar{0%,100%{transform:translateY(-4px)}50%{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.plano>div>svg.seta{animation:none}}
+
+/* Preços centralizados e maiores */
+.plano-preco{text-align:center}
+.plano-preco small{font-size:16px}
+.plano-preco strong{margin:2px 0 4px;font-size:46px;font-weight:900;line-height:1.05}
+.plano-preco em{font-size:15px}
+.plano-destaque .plano-preco strong{font-size:54px;color:var(--cta-a)}
