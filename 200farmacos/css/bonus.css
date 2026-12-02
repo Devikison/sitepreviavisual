@@ -68,5 +68,3 @@
 .leque-pontos i.on{width:24px;background:var(--cta-b)}
 @media (prefers-reduced-motion:reduce){.bcard,.bcard-foto img,.leque.ativo .bcard,.leque-pontos i{transition:none!important}}
 
-/* prévias dos mapas: proporção das imagens, sem cortar as bordas */
-.marquee-track>div{aspect-ratio:896/1200}
