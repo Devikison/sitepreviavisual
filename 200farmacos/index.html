@@ -17,11 +17,13 @@
 <link rel="stylesheet" href="css/styles.css"/>
 <link rel="stylesheet" href="css/precos.css"/>
 <link rel="stylesheet" href="css/paleta.css"/>
+<link rel="stylesheet" href="css/faixa.css"/>
 </head>
 <body>
 <main class="min-h-screen bg-background font-sans text-foreground antialiased">
-<div class="faixa-topo px-2 py-2.5 text-center">
-<p class="flex items-center justify-center gap-2 whitespace-nowrap text-[13px] font-medium text-white sm:text-sm"><span>Oferta especial disponível apenas hoje</span><span id="data-hoje">…</span></p></div>
+<span id="topo-marca" aria-hidden="true"></span>
+<div class="faixa-topo" id="faixa-topo">
+<a href="#planos"><span class="faixa-conteudo"><span>Oferta especial disponível apenas hoje</span><span id="data-hoje">…</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></a></div>
 
 <section class="bg-[linear-gradient(to_bottom,var(--secondary),var(--background)_160px)] bg-background px-4 pb-14 pt-4 sm:px-6">
 <div class="mx-auto max-w-5xl">

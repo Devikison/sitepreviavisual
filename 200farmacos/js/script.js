@@ -65,3 +65,8 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") fecharDicas();
 });
+
+// Faixa de oferta: fica fininha ao rolar e volta ao normal no topo
+const faixa = document.getElementById("faixa-topo");
+new IntersectionObserver(([marca]) => faixa.classList.toggle("slim", !marca.isIntersecting))
+  .observe(document.getElementById("topo-marca"));

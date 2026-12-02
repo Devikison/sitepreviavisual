@@ -10,9 +10,8 @@
   --petrol:#073b3f; --petrol-foreground:#effbf6;        /* verde-petróleo: faixas escuras, rodapé, títulos */
   --gold:#ffc65c; --gold-foreground:#3a2700;            /* âmbar: só selos e bônus */
   --success:#0b7d4f;
+  --alerta:#d81b2c; --alerta-escuro:#b31222;            /* vermelho vivo: só a faixa de oferta */
   --cta-a:#06734f; --cta-b:#0a8358; --cta-borda:#03553c; --cta-sombra:4 85 60; /* botões de compra */
 }
-.faixa-topo{background:var(--petrol)}
-.faixa-topo #data-hoje{color:var(--gold);font-weight:700}
 .titulo-cor{color:var(--primary)}
 .bg-primary\/15{background-color:rgb(40 200 155/.2)}
