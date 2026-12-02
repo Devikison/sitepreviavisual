@@ -11,7 +11,8 @@
 .bcard .bcard-preco{margin-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px;font-size:15px;font-weight:600}
 .bcard-preco::before{content:"";position:absolute;left:20px;right:20px;margin-top:-16px;align-self:flex-start;border-top:2px dashed var(--border)}
 .bcard-preco strong{padding:.5rem .95rem;border-radius:99px;background:var(--success);color:#fff;font-size:14px;font-weight:800;line-height:1}
-.leque-nav{display:none}
+.leque-nav,.leque-pontos{display:none}
+.leque-area{position:relative}
 
 @media (min-width:1200px){
   .leque{display:flex;justify-content:center;gap:0;padding:26px 0 34px}
@@ -42,14 +43,29 @@
   .leque.ativo .bcard[data-pos="2"]{z-index:2;transform:translate(-14px,18px) rotate(-3.5deg) scale(.93)}
   .leque.ativo .bcard[data-pos="3"]{z-index:1;opacity:0;transform:translateX(-115%) rotate(-10deg) scale(.9)}
   .leque.ativo .bcard:not([data-pos="0"]){pointer-events:none}
-  .leque.ativo~.leque-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+  /* compacto: foto, texto, preço e setas cabem juntos na tela do celular */
+  .leque.ativo{margin-top:24px;padding-bottom:20px}
+  .leque.ativo .bcard{border-radius:24px}
+  .leque.ativo .bcard-foto{aspect-ratio:8/5}
+  .leque.ativo .bcard-texto{padding:13px 16px 14px}
+  .leque.ativo .bcard h3{font-size:1.02rem}
+  .leque.ativo .bcard-texto>p{margin:.35rem 0 10px;font-size:13.5px;line-height:1.42}
+  .leque.ativo .bcard .bcard-preco{margin:auto 0 0;padding-top:10px;font-size:14px}
+  .leque.ativo .bcard-preco::before{left:16px;right:16px;margin-top:-10px}
+  .leque.ativo .bcard-preco strong{padding:.45rem .85rem;font-size:13px}
+  .leque.ativo .bcard:nth-child(2) img{object-position:50% 0}
+  .leque.ativo .bcard-num{left:10px;bottom:8px;padding:.4rem .7rem;font-size:12px}
+  /* setas nas laterais da foto */
+  .leque.ativo~.leque-nav{position:absolute;z-index:6;top:0;left:50%;display:flex;justify-content:space-between;width:min(384px,100%);translate:-50% 0;pointer-events:none}
+  .leque.ativo~.leque-nav button{margin-top:calc(min(340px,86vw - 28px)*.3125 - 24px);pointer-events:auto;box-shadow:0 8px 18px -8px rgb(7 59 63/.7)}
+  .leque.ativo~.leque-pontos{display:flex;justify-content:center}
 }
 .leque-nav button{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:2px solid var(--cta-b);border-radius:50%;background:#fff;color:var(--cta-a);transition:background-color .15s,color .15s,transform .15s}
 .leque-nav button svg{width:22px;height:22px}
 @media (hover:hover){.leque-nav button:hover{background:var(--cta-a);color:#fff}}
 .leque-nav button:active{transform:scale(.94);background:var(--cta-a);color:#fff}
 .leque-nav button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.leque-pontos{display:flex;gap:8px}
+.leque-pontos{gap:8px}
 .leque-pontos i{width:8px;height:8px;border-radius:99px;background:#a9d6c5;transition:width .3s,background-color .3s}
 .leque-pontos i.on{width:24px;background:var(--cta-b)}
 @media (prefers-reduced-motion:reduce){.bcard,.bcard-foto img,.leque.ativo .bcard,.leque-pontos i{transition:none!important}}
