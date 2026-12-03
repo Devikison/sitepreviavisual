@@ -727,6 +727,32 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   .hw h3{font-size:16.5px}
   .hw p{font-size:13.5px}
 }
+
+/* celular: quantidade em janela de baixo, estilo marketplace */
+.mq,.qs{display:none}
+@media (max-width:767px){
+  .mq{display:block;margin:4px 0 14px}
+  .mq-h{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+  .mq-btn{width:100%;min-height:52px;display:flex;align-items:center;gap:6px;padding:0 16px;border:0;border-radius:10px;background:#F2F2F2;font:inherit;font-size:15px;color:var(--txt);cursor:pointer;text-align:left}
+  .mq-btn b{font-weight:700}
+  .mq-u{color:#8A8A8A;font-size:14px}
+  .mq-btn i{margin-left:auto;color:#3483FA;font-size:18px}
+  .qty-row{flex-direction:column;gap:10px;margin-bottom:10px}
+  .qty-row .qty{display:none}
+  .qty-row .btn,#add-cart{width:100%}
+  .qs{display:block;position:fixed;inset:0;z-index:120;visibility:hidden}
+  .qs.open{visibility:visible}
+  .qs-ov{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s}
+  .qs.open .qs-ov{opacity:1}
+  .qs-p{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:14px 14px 0 0;max-height:85dvh;overflow:auto;transform:translateY(100%);transition:transform .35s var(--ease);padding-bottom:env(safe-area-inset-bottom)}
+  .qs.open .qs-p{transform:none}
+  .qs-h{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 16px;border-bottom:1px solid #EAEAEA;position:sticky;top:0;background:#fff}
+  .qs-h b{font-size:17px}
+  .qs-x{width:40px;height:40px;border:0;background:none;font-size:20px;display:grid;place-items:center;cursor:pointer;margin:-8px -8px -8px 0;color:var(--txt-2)}
+  .qs-l button{display:block;width:100%;min-height:50px;border:0;border-bottom:1px solid #EFEFEF;background:#fff;font:inherit;font-size:15.5px;color:var(--txt);cursor:pointer}
+  .qs-l button[aria-current="true"]{background:#F3F3F3;font-weight:700}
+  .qs-l button:active{background:#EDF4FF}
+}
 </style>
 </head>
 <body ontouchstart="">
@@ -807,6 +833,10 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
         <li><i class="ph-bold ph-flashlight"></i>Lanterna LED</li>
       </ul>
 
+      <div class="mq">
+        <span class="mq-h">Estoque disponível</span>
+        <button type="button" class="mq-btn" id="mq-open" aria-haspopup="dialog" data-btn="quantidade-celular">Quantidade: <b id="mq-n">1</b> <span class="mq-u">(até 10 por pedido)</span><i class="ph-bold ph-caret-right"></i></button>
+      </div>
       <div class="qty-row">
         <div class="qty" aria-label="Quantidade">
           <button type="button" data-q="-1" aria-label="Diminuir">&minus;</button>
@@ -1083,6 +1113,13 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
     <p class="cart-safe"><i class="ph-bold ph-lock-key"></i>Pagamento seguro: Pix ou cartão em até 6x sem juros</p>
   </div>
 </aside>
+<div class="qs" id="qs" aria-hidden="true">
+  <div class="qs-ov" data-qs-close></div>
+  <div class="qs-p" role="dialog" aria-modal="true" aria-labelledby="qs-t">
+    <div class="qs-h"><b id="qs-t">Escolha quantidade</b><button type="button" class="qs-x" data-qs-close aria-label="Fechar"><i class="ph-bold ph-x"></i></button></div>
+    <div class="qs-l" id="qs-l"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sticky-buy" id="sticky" aria-hidden="true">
   <img src="img/g5.webp" width="48" height="48" alt="">
@@ -1152,9 +1189,20 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 
 // quantidade (repassa para o link de checkout)
 (function(){
-  const o=document.getElementById('q');let n=1;
-  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{n=Math.min(10,Math.max(1,n+ +b.dataset.q));o.textContent=n;});
+  const o=document.getElementById('q'),mn=document.getElementById('mq-n');let n=1;
+  const setN=v=>{n=Math.min(10,Math.max(1,v));o.textContent=n;mn.textContent=n;};
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>setN(n+ +b.dataset.q));
   window.__qty=()=>n;
+  // celular: janela para escolher a quantidade
+  const qs=document.getElementById('qs'),ql=document.getElementById('qs-l'),op=document.getElementById('mq-open');let more=false;
+  const list=()=>{const max=more?10:6;let h='';for(let i=1;i<=max;i++)h+='<button type="button" data-n="'+i+'"'+(i===n?' aria-current="true"':'')+'>'+i+(i===1?' unidade':' unidades')+'</button>';
+    if(!more)h+='<button type="button" data-more>Mais de 6 unidades</button>';ql.innerHTML=h;};
+  const openQ=()=>{more=n>6;list();qs.classList.add('open');qs.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>(ql.querySelector('[aria-current]')||ql.firstChild).focus(),60);};
+  const closeQ=()=>{qs.classList.remove('open');qs.setAttribute('aria-hidden','true');document.body.style.overflow='';op.focus();};
+  op.onclick=openQ;
+  qs.addEventListener('click',e=>{if(e.target.closest('[data-qs-close]'))return closeQ();const m=e.target.closest('[data-more]');if(m){more=true;list();ql.querySelector('[data-n="7"]').focus();return;}
+    const b=e.target.closest('[data-n]');if(b){setN(+b.dataset.n);closeQ();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qs.classList.contains('open'))closeQ();});
 })();
 
 // frete (placeholder: ligar no cálculo real da plataforma)
