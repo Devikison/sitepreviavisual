@@ -492,6 +492,27 @@ header.top{position:relative;top:auto}
 .save{display:inline-block;margin-top:6px;font-weight:700;font-size:15px;color:var(--ok);background:#E7F5EC;padding:3px 10px;border-radius:6px}
 .hot .final-card .old{color:var(--txt-2)}
 .sticky-buy .t s{color:#8A8A8A;font-weight:500;font-size:13px;margin-left:4px}
+
+.paylist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.paylist span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--txt);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.paylist i{font-size:17px;color:#32BCAD}
+.paylist span+span i{color:var(--txt-2)}
+.install b{color:var(--txt);font-weight:700}
+.save{display:table}
+.colors{margin-top:var(--s5)}
+.colors-h{font-size:15px;color:var(--txt-2);margin-bottom:8px}
+.colors-h b{color:var(--txt)}
+.swatches{display:flex;gap:10px}
+.sw{width:44px;height:44px;border-radius:50%;padding:3px;border:2px solid transparent;background:#fff;cursor:pointer;position:relative}
+.sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw[aria-checked="true"]{border-color:var(--acc)}
+.sw.off{cursor:not-allowed}
+.sw.off span{opacity:.45}
+.sw.off::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:2px;background:#6B6B6B;transform:translate(-50%,-50%) rotate(-45deg);border-radius:2px}
+.colors-note{margin-top:8px;font-size:14px;font-weight:600;color:#B8281A;display:flex;align-items:center;gap:6px}
+.colors-note i{font-size:16px}
+.colors-note.flash{animation:flash .9s var(--ease)}
+@keyframes flash{0%,100%{opacity:1}40%{opacity:.35}}
 </style>
 </head>
 <body ontouchstart="">
@@ -551,9 +572,19 @@ header.top{position:relative;top:auto}
       <div class="price-box">
         <div class="old">De R$ 600,00 <span class="off">-72%</span></div>
         <div class="price">R$ 170,87</div>
+        <div class="install">ou <b>6x de R$ 28,48 sem juros</b> no cartão</div>
         <div class="save">Você economiza R$ 429,13</div>
+        <div class="paylist"><span><i class="ph-bold ph-pix-logo"></i>Pix</span><span><i class="ph-bold ph-credit-card"></i>Cartão em até 6x sem juros</span></div>
       </div>
 
+      <div class="colors">
+        <div class="colors-h">Cor: <b id="cor-nome">Vermelho</b></div>
+        <div class="swatches" role="radiogroup" aria-label="Cor">
+          <button type="button" class="sw" role="radio" aria-checked="true" aria-label="Vermelho, disponível" data-btn="cor-vermelho"><span style="background:linear-gradient(135deg,#E23B2E,#B82318)"></span></button>
+          <button type="button" class="sw off" role="radio" aria-checked="false" aria-disabled="true" aria-label="Cinza, indisponível" title="Cinza: esgotado" data-btn="cor-cinza"><span style="background:linear-gradient(135deg,#8E96A3,#5E6672)"></span></button>
+        </div>
+        <p class="colors-note" id="cor-msg"><i class="ph-bold ph-fire"></i>Cinza indisponível: vendeu rápido. O vermelho ainda está em estoque.</p>
+      </div>
       <ul class="funcs">
         <li><i class="ph-bold ph-tire"></i>Compressor digital</li>
         <li><i class="ph-bold ph-car-battery"></i>Auxiliar de partida</li>
@@ -588,7 +619,7 @@ header.top{position:relative;top:auto}
 
       <div class="assure">
         <div><i class="ph-bold ph-shield-check"></i><span><b>Garantia de 30 dias</b>Contra defeito de fabricação</span></div>
-        <div><i class="ph-bold ph-lock-key"></i><span><b>Compra segura</b>Pix, cartão e boleto</span></div>
+        <div><i class="ph-bold ph-lock-key"></i><span><b>Compra segura</b>Pix ou cartão em até 6x</span></div>
         <div><i class="ph-bold ph-arrows-counter-clockwise"></i><span><b>Troca facilitada</b>7 dias para devolver, conforme o CDC</span></div>
         <div><i class="ph-bold ph-truck"></i><span><b>Envio do estoque</b>Postagem em até [N] dia útil</span></div>
       </div>
@@ -793,6 +824,7 @@ header.top{position:relative;top:auto}
       <p>Compressor, auxiliar de partida, power bank e lanterna. Em estoque e com garantia.</p>
       <div class="old">De R$ 600,00 <span class="off">-72%</span></div>
       <div class="price">R$ 170,87</div>
+      <div class="install">ou <b>6x de R$ 28,48 sem juros</b> no cartão ou Pix</div>
       <a class="btn" href="[LINK_CHECKOUT]" data-btn="comprar-final" data-checkout>Comprar agora</a>
     </div>
   </div>
@@ -940,6 +972,10 @@ header.top{position:relative;top:auto}
 // FAQ: abrir uma pergunta fecha as outras
 (function(){const ds=document.querySelectorAll('.faq details');
   ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false;});}));})();
+
+// cor: cinza indisponível
+(function(){const off=document.querySelector('.sw.off'),m=document.getElementById('cor-msg');
+  off.addEventListener('click',()=>{m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');});})();
 </script>
 </body>
 </html>
