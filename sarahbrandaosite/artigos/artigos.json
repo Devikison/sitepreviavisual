@@ -1,0 +1,40 @@
+{
+  "artigos": [
+    {
+      "titulo": "Modelo de artigo (rascunho, não aparece no site)",
+      "data": "2026-09-24",
+      "categoria": "Orientações gerais",
+      "resumo": "Resumo curto de uma ou duas frases, que aparece no card do artigo.",
+      "conteudo": "Primeiro parágrafo do artigo.\n\n## Subtítulo\n\nTexto com **negrito**, *itálico* e [um link](https://wa.me/5585998237708).\n\n- Item de lista\n- Outro item\n\n> Uma citação ou destaque.",
+      "publicado": false,
+      "slug": "modelo-de-artigo"
+    },
+    {
+      "titulo": "Divórcio feito no exterior vale no Brasil?",
+      "data": "2026-10-14",
+      "categoria": "Família Internacional",
+      "resumo": "Quem se divorciou fora do país precisa regularizar a decisão no Brasil. Entenda quando o caminho é o cartório e quando é preciso passar pelo STJ.",
+      "conteudo": "Um divórcio decretado em outro país não produz efeitos automaticamente no Brasil. Enquanto a decisão estrangeira não for reconhecida aqui, a pessoa continua aparecendo como casada nos registros brasileiros, o que pode travar um novo casamento, a venda de um imóvel ou uma partilha de bens.\n\n## Os dois caminhos possíveis\n\n- **Divórcio consensual simples:** quando o casal estava de acordo e a decisão trata apenas do fim do casamento, sem dispor sobre guarda de filhos, alimentos ou partilha de bens, a averbação pode ser feita diretamente no cartório de registro civil, sem homologação judicial (artigo 961, parágrafo 5º, do Código de Processo Civil e Provimento nº 53/2016 do CNJ).\n- **Divórcio com outros temas:** quando a decisão também resolve guarda, pensão ou divisão de patrimônio, ou quando o divórcio não foi consensual, é necessária a homologação da sentença estrangeira pelo Superior Tribunal de Justiça.\n\n## Documentos que costumam ser exigidos\n\n- Sentença ou certidão de divórcio estrangeira, com prova de que a decisão é definitiva.\n- Apostila de Haia ou legalização consular, conforme o país de origem.\n- Tradução juramentada para o português.\n- Certidão de casamento brasileira, quando o casamento já estiver registrado no Brasil.\n\n## Por que vale analisar antes\n\nIdentificar o caminho correto evita gastos desnecessários e atrasos. Muitos casos que parecem exigir o STJ podem ser resolvidos no cartório, e o contrário também acontece. A análise da decisão estrangeira é o primeiro passo.",
+      "publicado": true,
+      "slug": "divorcio-feito-no-exterior-vale-no-brasil"
+    },
+    {
+      "titulo": "Casou no exterior? Saiba como registrar o casamento no Brasil",
+      "data": "2026-10-07",
+      "categoria": "Família Internacional",
+      "resumo": "O casamento de brasileiros celebrado fora do país precisa ser transcrito no Brasil para produzir efeitos aqui. Veja o que a lei prevê e quais documentos separar.",
+      "conteudo": "Brasileiros que se casam no exterior podem fazer o registro de duas formas: no consulado brasileiro do país onde o casamento ocorreu ou, depois, diretamente no Brasil. Sem esse registro, o casamento não aparece nos documentos brasileiros, o que pode gerar dificuldades em questões de regime de bens, herança e atualização de documentos.\n\n## O que diz a lei\n\nO Código Civil prevê que o casamento de brasileiro celebrado no estrangeiro deve ser registrado em até 180 dias, contados da volta de um ou de ambos os cônjuges ao Brasil, no cartório do respectivo domicílio ou, na falta dele, no 1º Ofício da Capital do Estado em que passarem a residir (artigo 1.544).\n\n## Onde fazer\n\n- **No consulado:** o casamento é registrado ainda no exterior e a certidão consular depois é transcrita no Brasil.\n- **No Brasil:** a transcrição é feita no Cartório de Registro Civil competente, com a certidão estrangeira devidamente legalizada.\n\n## Documentos que costumam ser exigidos\n\n- Certidão de casamento estrangeira, com Apostila de Haia ou legalização consular.\n- Tradução juramentada, quando o documento não estiver em português.\n- Documentos de identidade e certidões de nascimento dos cônjuges.\n- Comprovante de residência no Brasil, quando a transcrição for feita aqui.\n\n## Um ponto de atenção\n\nO regime de bens e a eventual mudança de sobrenome merecem cuidado no momento do registro, porque refletem em patrimônio e documentos. Vale revisar esses pontos antes de dar entrada.",
+      "publicado": true,
+      "slug": "casamento-no-exterior-como-registrar-no-brasil"
+    },
+    {
+      "titulo": "Apostila de Haia: o que é e quando você precisa dela",
+      "data": "2026-09-30",
+      "categoria": "Documentos",
+      "resumo": "A apostila é o selo que permite usar um documento brasileiro em outro país, e vice-versa. Entenda como funciona e quando ela é exigida.",
+      "conteudo": "Quem vai estudar, trabalhar, casar ou pedir residência fora do Brasil quase sempre precisa apresentar documentos brasileiros no exterior. Para que eles sejam aceitos, muitos países exigem a **Apostila de Haia**, um certificado que confirma a autenticidade do documento público.\n\n## Como funciona\n\nA apostila foi criada pela Convenção da Haia de 1961, que eliminou a exigência de legalização consular entre os países que fazem parte dela. O Brasil passou a aplicar a convenção em 2016, e desde então a apostila brasileira é emitida pelos cartórios.\n\n## Quando é exigida\n\n- Uso de certidões de nascimento, casamento ou óbito em processos de imigração e nacionalidade.\n- Diplomas e históricos escolares para estudo ou reconhecimento profissional no exterior.\n- Documentos judiciais e procurações usados em outro país.\n- Documentos estrangeiros que serão usados no Brasil, quando emitidos por país que também faz parte da convenção.\n\n## Quando não basta\n\nSe o país de destino não faz parte da convenção, o caminho continua sendo a legalização consular. Além disso, muitos órgãos exigem tradução juramentada no idioma local, e a ordem entre apostilar e traduzir pode fazer diferença.\n\n## Organização é o que mais economiza tempo\n\nUm erro comum é apostilar o documento errado ou na versão errada, por exemplo uma certidão antiga quando o órgão exige emissão recente. Conferir as exigências do país e do órgão antes de começar evita retrabalho.",
+      "publicado": true,
+      "slug": "apostila-de-haia-o-que-e-e-quando-precisa"
+    }
+  ]
+}
