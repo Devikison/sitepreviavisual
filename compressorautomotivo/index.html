@@ -472,6 +472,15 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
 .final-card .gp-mark g{fill:#D9231F}
 .final-card .gp-mark g polygon:last-child{fill:#C0391A}
 @media (max-width:767px){.hot .final-card{padding:28px 22px;border-radius:24px}}
+
+/* pílula única envolvendo foto e texto */
+.hot .final.final-card{padding:40px;gap:48px}
+.hot .final-card img{box-shadow:none;border:1px solid var(--line)}
+@media (max-width:767px){.hot .final.final-card{width:calc(100% - 24px);padding:16px 16px 26px;gap:22px}}
+/* FAQ centralizado */
+#duvidas .sec-head{margin-inline:auto;text-align:center}
+#duvidas .eyebrow{justify-content:center}
+.faq{margin-inline:auto}
 </style>
 </head>
 <body ontouchstart="">
@@ -766,9 +775,9 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
 
 <!-- CTA FINAL -->
 <section class="hot">
-  <div class="wrap final">
+  <div class="wrap final final-card">
     <img src="img/g12.webp" width="1000" height="876" alt="Compressor com garras e todos os acessórios" loading="lazy" class="rv">
-    <div class="rv final-card">
+    <div class="rv">
       <div class="final-logo"><span class="gp gp--row gp--white" role="img" aria-label="Great Power, Portable Compressor"><svg class="gp-mark " viewBox="0 0 443 260" aria-hidden="true"><g fill="currentColor"><polygon points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(120 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(240 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/></g></svg><span class="gp-word"><b>GREAT POWER</b><small>PORTABLE COMPRESSOR</small></span></span></div>
       <span class="eyebrow"><span class="chev"></span>Fica no carro, resolve na hora</span>
       <h2>Na próxima vez, você resolve sozinho.</h2>
@@ -788,13 +797,13 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
       <h2>Antes de comprar.</h2>
     </div>
     <div class="faq">
-      <details><summary>Dá partida em carro ou só em moto?</summary><div class="ans">Dá partida em motos, quadriciclos e carros a gasolina. Para motor grande ou a diesel, fale com o nosso atendimento antes de comprar. <span class="ph">[CONFIRMAR até qual motor, ex.: carros até 2.0 gasolina]</span></div></details>
-      <details><summary>Preciso ligar no carro para encher o pneu?</summary><div class="ans">Não. Ele funciona com a própria bateria, sem fio no acendedor. É só carregar antes pelo cabo USB.</div></details>
-      <details><summary>Posso deixar dentro do carro no calor?</summary><div class="ans">Pode. Ele foi feito para trabalhar de -20 °C a +60 °C. Mesmo assim, evite deixar exposto ao sol direto no painel.</div></details>
-      <details><summary>Ele para sozinho?</summary><div class="ans">Sim. Você define a pressão no visor e ele desliga ao chegar no valor. Não tem risco de encher demais por distração.</div></details>
-      <details><summary>Serve para bola, bicicleta e boia?</summary><div class="ans">Serve. O kit traz bico de agulha para bola, bico de rosca para pneu de carro, moto e bicicleta, e cones para boia e colchão inflável.</div></details>
-      <details><summary>Qual a garantia?</summary><div class="ans">30 dias contra defeito de fabricação, além dos 7 dias de arrependimento garantidos pelo Código de Defesa do Consumidor.</div></details>
-      <details><summary>Em quanto tempo chega?</summary><div class="ans">O produto está em estoque e é postado em até <span class="ph">[N]</span> dia útil. O prazo de entrega aparece no cálculo de frete com o seu CEP.</div></details>
+      <details name="faq"><summary>Dá partida em carro ou só em moto?</summary><div class="ans">Dá partida em motos, quadriciclos e carros a gasolina. Para motor grande ou a diesel, fale com o nosso atendimento antes de comprar. <span class="ph">[CONFIRMAR até qual motor, ex.: carros até 2.0 gasolina]</span></div></details>
+      <details name="faq"><summary>Preciso ligar no carro para encher o pneu?</summary><div class="ans">Não. Ele funciona com a própria bateria, sem fio no acendedor. É só carregar antes pelo cabo USB.</div></details>
+      <details name="faq"><summary>Posso deixar dentro do carro no calor?</summary><div class="ans">Pode. Ele foi feito para trabalhar de -20 °C a +60 °C. Mesmo assim, evite deixar exposto ao sol direto no painel.</div></details>
+      <details name="faq"><summary>Ele para sozinho?</summary><div class="ans">Sim. Você define a pressão no visor e ele desliga ao chegar no valor. Não tem risco de encher demais por distração.</div></details>
+      <details name="faq"><summary>Serve para bola, bicicleta e boia?</summary><div class="ans">Serve. O kit traz bico de agulha para bola, bico de rosca para pneu de carro, moto e bicicleta, e cones para boia e colchão inflável.</div></details>
+      <details name="faq"><summary>Qual a garantia?</summary><div class="ans">30 dias contra defeito de fabricação, além dos 7 dias de arrependimento garantidos pelo Código de Defesa do Consumidor.</div></details>
+      <details name="faq"><summary>Em quanto tempo chega?</summary><div class="ans">O produto está em estoque e é postado em até <span class="ph">[N]</span> dia útil. O prazo de entrega aparece no cálculo de frete com o seu CEP.</div></details>
     </div>
   </div>
 </section>
@@ -919,6 +928,10 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
       u.searchParams.set('qty',window.__qty());el.href=u.toString();}
   });
 })();
+
+// FAQ: abrir uma pergunta fecha as outras
+(function(){const ds=document.querySelectorAll('.faq details');
+  ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false;});}));})();
 </script>
 </body>
 </html>
