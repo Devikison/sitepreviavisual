@@ -658,6 +658,11 @@ header.top nav{justify-self:end}
 .top-ship i{font-size:16px;line-height:1;display:block}
 .notice-m{display:none}
 @media (max-width:900px){.top-ship{display:none}header.top .wrap{grid-template-columns:1fr auto}.notice-m{display:flex}}
+
+/* resultado do CEP em pílula verde sutil */
+#frete-msg.ok{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 16px;border-radius:999px;background:rgba(0,166,80,.10);border:1px solid rgba(0,166,80,.22);color:#0B7A3E;font-weight:600;font-size:13.5px;line-height:1.35}
+#frete-msg.ok i{font-size:17px;color:#00A650;flex:none}
+@media (max-width:767px){#frete-msg.ok{border-radius:16px}}
 </style>
 </head>
 <body ontouchstart="">
@@ -1114,7 +1119,7 @@ header.top nav{justify-self:end}
   const c=document.getElementById('cep'),m=document.getElementById('frete-msg');
   c.addEventListener('input',()=>{let v=c.value.replace(/\D/g,'').slice(0,8);c.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;});
   document.getElementById('frete').addEventListener('submit',e=>{e.preventDefault();
-    m.textContent=c.value.replace(/\D/g,'').length===8?'Frete grátis para o CEP '+c.value+'. O prazo de entrega aparece no checkout.':'Digite os 8 números do CEP.';});
+    const ok=c.value.replace(/\D/g,'').length===8;m.classList.toggle('ok',ok);m.innerHTML=ok?'<i class="ph-fill ph-check-circle"></i><span>Frete grátis para o CEP '+c.value+'. Prazo de entrega no checkout.</span>':'Digite os 8 números do CEP.';});
 })();
 
 // simulador do visor
