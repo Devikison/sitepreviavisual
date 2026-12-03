@@ -694,6 +694,17 @@ footer{background:#fff}
 
 /* proteção das imagens: sem arrastar e sem menu de salvar no toque longo */
 img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* 4 funções: cartões compactos */
+.feat4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fc{background:#fff;border:1px solid #ECECEC;border-radius:14px;overflow:hidden;box-shadow:var(--lift);display:flex;flex-direction:column}
+.fc img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block;background:#F2F2F2}
+.fc .fb{padding:16px 18px 20px}
+.fc .k{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#FFF1EE;color:#C2321F;border:1px solid #FFD5CC}
+.fc h3{font-size:19px;line-height:1.2;margin:10px 0 6px}
+.fc p{font-size:14.5px;line-height:1.5;color:var(--txt-2);margin:0}
+@media (max-width:1000px){.feat4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:767px){.feat4{gap:12px}.fc .fb{padding:12px 12px 16px}.fc h3{font-size:16px;margin:8px 0 4px}.fc p{font-size:13.5px}.fc .k{font-size:11.5px;padding:3px 8px}}
 </style>
 </head>
 <body ontouchstart="">
@@ -855,38 +866,22 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
       <span class="eyebrow"><span class="chev"></span>Um aparelho, quatro usos</span>
       <h2>Tudo que falta no porta-malas.</h2>
     </div>
-    <div class="bento">
-      <article class="cell c-a rv">
-        <img src="img/c-garras.webp" width="800" height="600" alt="Garras de partida com isolamento" loading="lazy">
-        <div class="body">
-          <span class="k">12V e 8000mAh</span>
-          <h3>Auxiliar de partida</h3>
-          <p>Garras com isolamento e cabo com proteção. Saída de 12,8 a 13,3 V, a mesma faixa de uma bateria automotiva carregada. Pensado para motos, quadriciclos e carros.</p>
-        </div>
+    <div class="feat4">
+      <article class="fc rv">
+        <img src="img/c-motor.webp" width="800" height="672" alt="Aparelho com as garras ligadas na bateria do carro" loading="lazy">
+        <div class="fb"><span class="k">1200A de pico</span><h3>Auxiliar de partida</h3><p>Liga o carro com a bateria arriada, sem precisar de outro carro.</p></div>
       </article>
-      <article class="cell c-b rv">
-        <img src="img/p2.webp" width="320" height="212" alt="Mão segurando o compressor com visor digital" loading="lazy">
-        <div class="body">
-          <span class="k">Até 150 PSI</span>
-          <h3>Compressor digital</h3>
-          <p>Visor em PSI, BAR, KPA e kg/cm². Para sozinho na pressão escolhida.</p>
-        </div>
+      <article class="fc rv">
+        <img src="img/p2.webp" width="320" height="212" alt="Mão segurando o compressor com o bico no pneu" loading="lazy">
+        <div class="fb"><span class="k">Até 150 PSI</span><h3>Compressor digital</h3><p>Escolha a pressão no visor. Ele enche e para sozinho.</p></div>
       </article>
-      <article class="cell c-c rv">
+      <article class="fc rv">
         <img src="img/c-luz.webp" width="800" height="660" alt="Aparelho carregando celular com lanterna acesa" loading="lazy">
-        <div class="body">
-          <span class="k">Saída USB</span>
-          <h3>Power bank e lanterna</h3>
-          <p>Carrega o celular quando a bateria dele acaba e ilumina o pneu à noite.</p>
-        </div>
+        <div class="fb"><span class="k">Saída USB</span><h3>Power bank e lanterna</h3><p>Carrega o celular e ilumina o pneu à noite.</p></div>
       </article>
-      <article class="cell c-d rv">
+      <article class="fc rv">
         <img src="img/c-bateria.webp" width="800" height="570" alt="Células de bateria de lítio dentro do aparelho" loading="lazy">
-        <div class="body">
-          <span class="k">-40 °C a +85 °C</span>
-          <h3>Feito para morar no carro</h3>
-          <p>Bateria de lítio de alta capacidade, motor de cobre puro e cilindro de 19 mm. Aguenta o carro fechado no sol do verão e o frio do sul sem perder a carga de uma hora para outra.</p>
-        </div>
+        <div class="fb"><span class="k">-40 °C a +85 °C</span><h3>Feito para o carro</h3><p>Bateria de lítio de 8000mAh que aguenta sol e frio no porta-malas.</p></div>
       </article>
     </div>
   </div>
