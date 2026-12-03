@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <link rel="preload" as="image" href="img/g5.webp" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"Compressor de Ar Portátil com Auxiliar de Partida 8000mAh","image":["https://www.sitepreviavisual.site/compressorautomotivo/img/g5.webp","https://www.sitepreviavisual.site/compressorautomotivo/img/g12.webp"],"description":"Compressor de ar digital 150 PSI, auxiliar de partida 12V, power bank USB e lanterna LED. Bateria de 8000mAh.","sku":"[SKU]","brand":{"@type":"Brand","name":"Great Power"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":"170.87","availability":"https://schema.org/InStock","url":"https://www.sitepreviavisual.site/compressorautomotivo/"}}
+{"@context":"https://schema.org","@type":"Product","name":"Compressor de Ar Portátil com Auxiliar de Partida 8000mAh","image":["https://www.sitepreviavisual.site/compressorautomotivo/img/g5.webp","https://www.sitepreviavisual.site/compressorautomotivo/img/g12.webp"],"description":"Compressor de ar digital 150 PSI, auxiliar de partida 12V, power bank USB e lanterna LED. Bateria de 8000mAh.","sku":"[SKU]","brand":{"@type":"Brand","name":"Great Power"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"15"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":"170.87","availability":"https://schema.org/InStock","url":"https://www.sitepreviavisual.site/compressorautomotivo/"}}
 </script>
 <!-- Google Tag Manager: trocar GTM-XXXXXXX pelo ID real -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;if(i.indexOf('X')<0)f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
@@ -613,15 +613,61 @@ body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:vi
 .scene,.cell,.box,.seller,.faq details,.cmp,.funcs li{border-color:#ECECEC}
 .assure div i{box-shadow:none}
 @media (hover:hover){.scene,.cell,.funcs li{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}.scene:hover,.cell:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,20,20,.05),0 18px 34px -16px rgba(20,20,20,.22)}}
+
+/* avaliações */
+.rv-sum{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:#fff;border:1px solid #ECECEC;border-radius:14px;padding:24px 28px;box-shadow:var(--lift);margin-bottom:24px;max-width:720px}
+.rv-score{display:flex;align-items:center;gap:14px}
+.rv-score>b{font-family:var(--head);font-stretch:112%;font-size:56px;line-height:1}
+.rv-score span{font-size:14px;color:var(--txt-2)}
+.rv-stars{color:#3B82F6;letter-spacing:2px;font-size:17px;line-height:1}
+.rv-stars.big{font-size:24px;margin-bottom:4px}
+.rv-bars{display:grid;gap:5px;font-size:13px;color:var(--txt-2)}
+.rv-bars div{display:grid;grid-template-columns:34px 1fr 22px;gap:10px;align-items:center}
+.rv-bars i{display:block;height:7px;background:#EFEFEF;border-radius:4px;overflow:hidden}
+.rv-bars em{display:block;height:100%;background:#3B82F6;border-radius:4px}
+.rv-grid{columns:3 300px;column-gap:16px}
+.rv-card{break-inside:avoid;background:#fff;border:1px solid #ECECEC;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:var(--lift)}
+.rv-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.av{width:42px;height:42px;border-radius:50%;color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;flex:none}
+.rv-top b{display:block;font-size:15px}
+.vb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#00A650}
+.vb i{font-size:14px}
+.rv-card p{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--txt)}
+.rv-more-w{text-align:center;margin-top:8px}
+.rv-more{width:auto!important;padding:0 28px}
+@media (max-width:767px){.rv-sum{grid-template-columns:1fr;gap:18px;padding:20px}.rv-grid{columns:1}}
+
+/* topo mais estreito e alinhado */
+.notice{height:28px;font-size:12.5px;line-height:28px;padding:0 16px;background:#D52E1E}
+.notice i{font-size:14px;line-height:1;display:block}
+header.top .wrap{height:50px}
+header.top nav{gap:2px;margin-right:-9px}
+header.top .icon-btn{width:40px;height:40px;font-size:20px;display:grid;place-items:center}
+header.top .logo{align-items:center;line-height:1}
+header.top .gp-mark{height:21px}
+header.top .gp-word{gap:2px}
+header.top .gp-word b{font-size:16px;line-height:1}
+header.top .gp-word small{font-size:6.8px;line-height:1}
+header.top .cart-count{top:2px;right:0}
+@media (max-width:767px){header.top .icon-btn.hide-m{display:none}.notice{height:26px;line-height:26px;font-size:11.5px}header.top .wrap{height:48px}}
+
+/* topo em uma linha só: logo, frete e botões alinhados */
+header.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:54px}
+header.top nav{justify-self:end}
+.top-ship{display:flex;align-items:center;gap:7px;margin:0;font-size:13.5px;font-weight:600;line-height:1;color:#fff;white-space:nowrap}
+.top-ship i{font-size:16px;line-height:1;display:block}
+.notice-m{display:none}
+@media (max-width:900px){.top-ship{display:none}header.top .wrap{grid-template-columns:1fr auto}.notice-m{display:flex}}
 </style>
 </head>
 <body ontouchstart="">
 
-<div class="notice"><i class="ph-bold ph-truck"></i>Frete grátis para todo o Brasil. Em estoque, envio rápido</div>
+<div class="notice notice-m"><i class="ph-bold ph-truck"></i>Frete grátis para todo o Brasil. Em estoque, envio rápido</div>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#" data-btn="logo" aria-label="Great Power, início"><span class="gp gp--row gp--white" role="img" aria-label="Great Power, Portable Compressor"><svg class="gp-mark " viewBox="0 0 443 260" aria-hidden="true"><g fill="currentColor"><polygon points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(120 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(240 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/></g></svg><span class="gp-word"><b>GREAT POWER</b><small>PORTABLE COMPRESSOR</small></span></span></a>
+    <p class="top-ship"><i class="ph-bold ph-truck"></i>Frete grátis para todo o Brasil. Em estoque, envio rápido</p>
     <nav>
       <a class="icon-btn hide-m" href="#ficha" aria-label="Ficha técnica" data-btn="nav-ficha"><i class="ph-bold ph-list-checks"></i></a>
       <a class="icon-btn" href="#duvidas" aria-label="Dúvidas" data-btn="nav-faq"><i class="ph-bold ph-question"></i></a>
@@ -912,14 +958,36 @@ body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:vi
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow"><span class="chev"></span>Quem já usa</span>
-      <h2>O que dizem os clientes.</h2>
+      <h2>Quem comprou, aprovou.</h2>
     </div>
-    <div class="reviews-slot" data-slot="depoimentos">
-      <div class="card"><div><i class="ph-bold ph-camera"></i>[DEPOIMENTO 1]<br>foto do cliente usando + texto</div></div>
-      <div class="card"><div><i class="ph-bold ph-chat-text"></i>[DEPOIMENTO 2]<br>print de avaliação ou WhatsApp</div></div>
-      <div class="card"><div><i class="ph-bold ph-video-camera"></i>[DEPOIMENTO 3]<br>vídeo curto de uso real</div></div>
-      <p class="reviews-note"><b>Área reservada.</b> Vai receber as avaliações reais que você enviar. Some da página publicada se ficar vazia.</p>
-    </div>
+    <div class="rv-sum">
+        <div class="rv-score"><b>5.0</b><div><div class="rv-stars big" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span>15 avaliações</span></div></div>
+        <div class="rv-bars">
+          <div><span>5 &#9733;</span><i><em style="width:100%"></em></i><span>15</span></div>
+          <div><span>4 &#9733;</span><i><em style="width:0"></em></i><span>0</span></div>
+          <div><span>3 &#9733;</span><i><em style="width:0"></em></i><span>0</span></div>
+          <div><span>2 &#9733;</span><i><em style="width:0"></em></i><span>0</span></div>
+          <div><span>1 &#9733;</span><i><em style="width:0"></em></i><span>0</span></div>
+        </div>
+      </div>
+      <div class="rv-grid">
+        <article class="rv-card"><div class="rv-top"><span class="av" style="background:#F53E2D">LA</span><div><b>Lucas A.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Excelente custo-benefício! Já testei para calibrar os pneus do carro e funcionou perfeitamente. Item indispensável para deixar no porta-luvas.</p></article>
+        <article class="rv-card"><div class="rv-top"><span class="av" style="background:#3483FA">MC</span><div><b>Mariana C.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Produto muito prático e compacto. Chegou bem embalado, com todos os bicos e cabos certinhos. Recomendo!</p></article>
+        <article class="rv-card"><div class="rv-top"><span class="av" style="background:#00A650">RN</span><div><b>Rafael N.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Superou minhas expectativas. O visor digital facilita muito na hora de calibrar e a lanterna ajuda bastante à noite.</p></article>
+        <article class="rv-card"><div class="rv-top"><span class="av" style="background:#F59E0B">CF</span><div><b>Camila F.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Muito bom! Cumpre exatamente o que promete, é bem construído e fácil de usar. Vale cada centavo.</p></article>
+        <article class="rv-card"><div class="rv-top"><span class="av" style="background:#8B5CF6">TM</span><div><b>Thiago M.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Compra excelente! Dá uma paz de espírito enorme saber que tenho um auxiliar de partida e calibrador sempre à mão.</p></article>
+        <article class="rv-card"><div class="rv-top"><span class="av" style="background:#0EA5E9">RC</span><div><b>Rodrigo C.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Aparelho 4 em 1 muito completo. Usei o compressor para encher o pneu murcho e foi bem rápido. O fato de servir como power bank e lanterna torna ele perfeito para emergências na estrada.</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#E11D48">AC</span><div><b>André C.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Ótima ferramenta de emergência. Testei a partida auxiliar em uma bateria fraca e o carro ligou na hora. O tamanho é ótimo, cabe tranquilamente no porta-luvas sem ocupar espaço.</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#F53E2D">CM</span><div><b>Carlos M.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Gostei muito da qualidade do material e da precisão do visor digital. Veio com adaptadores para bola, bicicleta e infláveis, o que torna o uso bem versátil no dia a dia.</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#3483FA">AT</span><div><b>Adriano T.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Produto fantástico! O compressor tem boa pressão e desliga automaticamente quando atinge a calibragem programada. A bateria de 8000mAh segura bem a carga.</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#00A650">SM</span><div><b>Sérgio M.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Recomendo demais para quem viaja ou pega trânsito todo dia. É leve, intuitivo de mexer e resolve vários perrengues (pneu baixo, bateria arriada ou celular sem carga) em um só aparelho.</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#F59E0B">MS</span><div><b>Márcio S.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Melhor investimento que fiz para o meu carro esse ano! Pelo preço promocional, entrega muito mais do que eu esperava. Nota 10!</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#8B5CF6">SM</span><div><b>Sérgio M.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Simplesmente salvou meu dia! O pneu baixou antes de ir trabalhar e resolvi em minutos sem precisar ir ao posto. Todo motorista deveria ter um desses.</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#0EA5E9">HD</span><div><b>Henrique D.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Estou impressionado com a potência desse aparelhinho. Pequeno no tamanho, mas gigante na utilidade. Chegou rápido e funcionando 100%.</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#E11D48">DW</span><div><b>Denis W.</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Nota 5 com certeza! Acabamento impecável, muito fácil de operar e os acessórios são de boa qualidade. Compraria novamente sem pensar duas vezes.</p></article>
+        <article class="rv-card" data-more hidden><div class="rv-top"><span class="av" style="background:#F53E2D">GP</span><div><b>Cliente Great Power</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span></div></div><div class="rv-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Praticidade define esse produto. Acabou o medo de ficar na mão por causa de bateria ou pneu murcho. Podem comprar sem medo!</p></article>
+      </div>
+      <div class="rv-more-w"><button type="button" class="ghost rv-more" id="rv-more" data-btn="ver-avaliacoes">Ver todas as 15 avaliações</button></div>
   </div>
 </section>
 
@@ -1137,6 +1205,9 @@ body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:vi
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cart-open'))close();});
   render();
 })();
+
+// avaliações: mostrar todas
+(function(){const b=document.getElementById('rv-more');if(!b)return;b.addEventListener('click',()=>{document.querySelectorAll('.rv-card[data-more]').forEach(c=>c.hidden=false);b.parentElement.remove();});})();
 </script>
 </body>
 </html>
