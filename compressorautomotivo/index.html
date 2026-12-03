@@ -513,6 +513,12 @@ header.top{position:relative;top:auto}
 .colors-note i{font-size:16px}
 .colors-note.flash{animation:flash .9s var(--ease)}
 @keyframes flash{0%,100%{opacity:1}40%{opacity:.35}}
+
+.rating{text-decoration:none;display:inline-flex}
+.rating .score{font-size:17px;font-weight:600;color:#6B6B6B}
+.rating .stars{color:#3B82F6;font-size:22px;letter-spacing:2px;line-height:1}
+.rating .rc{font-size:15px;color:#3483FA;font-weight:600}
+@media (hover:hover){.rating:hover .rc{text-decoration:underline}}
 </style>
 </head>
 <body ontouchstart="">
@@ -566,8 +572,7 @@ header.top{position:relative;top:auto}
       <h1>Compressor de Ar Portátil com Auxiliar de Partida 8000mAh</h1>
       <p class="lead">Enche pneu, dá partida na bateria arriada, carrega o celular e ilumina. Cabe no porta-luvas.</p>
 
-      <!-- [AVALIACOES] trocar pela nota real quando chegar (ex.: 4,8 de 5, 37 avaliações) -->
-      <div class="rating ph" data-slot="avaliacoes"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>[NOTA] de 5 &middot; [N] avaliações</span></div>
+            <a class="rating" href="#avaliacoes" data-btn="nota-topo"><span class="score">5.0</span><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc">15 avaliações</span></a>
 
       <div class="price-box">
         <div class="old">De R$ 600,00 <span class="off">-72%</span></div>
