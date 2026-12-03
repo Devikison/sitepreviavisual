@@ -534,6 +534,50 @@ header.top{position:relative;top:auto}
 .rep-stats small{display:block;font-size:14px;color:#737373;line-height:1.3;margin-top:4px}
 .ri{position:relative;display:inline-block;font-size:24px;line-height:26px;color:#333}
 .ri .ok{position:absolute;right:-7px;bottom:-1px;font-size:13px;color:#00A650;background:#fff;border-radius:50%}
+
+/* carrinho */
+.cart-btn{position:relative;border:0;background:none;color:inherit;cursor:pointer}
+.cart-count{position:absolute;top:4px;right:2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#fff;color:var(--acc-d);font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1}
+.cart-count.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.cart-ov{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:90;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:91;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s var(--ease);box-shadow:-20px 0 50px -20px rgba(0,0,0,.35)}
+body.cart-open .cart-ov{opacity:1;visibility:visible}
+body.cart-open .cart{transform:none}
+body.cart-open{overflow:hidden}
+.cart-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--grad);color:#fff}
+.cart-h h2{font-size:22px;letter-spacing:-.01em}
+.cart-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer}
+.cart-body{flex:1;overflow-y:auto;padding:20px}
+.ci{display:grid;grid-template-columns:84px 1fr;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ci img{width:84px;height:84px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ci h3{font-family:var(--body);font-stretch:100%;font-size:15px;font-weight:700;line-height:1.35;letter-spacing:0}
+.ci .var{font-size:13px;color:var(--txt-2);margin-top:2px}
+.ci .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+.ci .pr{font-weight:800;color:var(--acc-d);font-size:17px}
+.ci .pr s{display:block;font-weight:500;font-size:12px;color:#8A8A8A}
+.cq{display:flex;align-items:center;border:1.5px solid #D0D0D0;border-radius:8px;height:40px}
+.cq button{width:38px;height:100%;border:0;background:none;font-size:18px;cursor:pointer}
+.cq output{width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.ci .rm{border:0;background:none;color:var(--txt-2);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:4px 0;text-decoration:underline}
+.cart-empty{text-align:center;padding:60px 10px;color:var(--txt-2)}
+.cart-empty i{font-size:54px;color:#D0D0D0;display:block;margin-bottom:12px}
+.cart-empty b{display:block;color:var(--txt);font-size:18px;margin-bottom:4px}
+.cart-empty .ghost{margin-top:18px;width:auto;padding:0 22px}
+.cart-f{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:#FAFAFA}
+.cart-row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.cart-row b{font-size:20px;color:var(--txt)}
+.cart-save{color:var(--ok);font-weight:700;font-size:14px}
+.cart-row.muted{color:var(--txt-2);font-size:14px}
+.cart-inst{font-size:14px;color:var(--txt-2);margin:4px 0 14px}
+.cart-inst b{color:var(--txt)}
+.cart-go{width:100%}
+.cart-keep{width:100%;margin-top:8px;min-height:44px;border:0;background:none;color:#3483FA;font-weight:700;font-size:15px;cursor:pointer}
+.cart-safe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--txt-2);margin-top:6px}
+.cart-f[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#222;color:#fff;font-weight:600;font-size:15px;padding:12px 18px;border-radius:10px;z-index:95;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);display:flex;gap:8px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{color:#5FD08E;font-size:18px}
 </style>
 </head>
 <body ontouchstart="">
@@ -546,6 +590,7 @@ header.top{position:relative;top:auto}
     <nav>
       <a class="icon-btn hide-m" href="#ficha" aria-label="Ficha técnica" data-btn="nav-ficha"><i class="ph-bold ph-list-checks"></i></a>
       <a class="icon-btn" href="#duvidas" aria-label="Dúvidas" data-btn="nav-faq"><i class="ph-bold ph-question"></i></a>
+      <button type="button" class="icon-btn cart-btn" aria-label="Abrir carrinho" data-btn="nav-carrinho"><i class="ph-bold ph-shopping-cart"></i><span class="cart-count" id="cart-count" hidden>0</span></button>
     </nav>
   </div>
 </header>
@@ -575,7 +620,6 @@ header.top{position:relative;top:auto}
           <button type="button" class="nav-btn prev" aria-label="Foto anterior" data-btn="galeria-anterior"><i class="ph-bold ph-caret-left"></i></button>
           <button type="button" class="nav-btn next" aria-label="Próxima foto" data-btn="galeria-proxima"><i class="ph-bold ph-caret-right"></i></button>
           <span class="counter" id="gcount">1 / 9</span>
-          <button type="button" class="zoom-btn" data-btn="galeria-ampliar"><i class="ph-bold ph-magnifying-glass-plus"></i>Ampliar</button>
         </div>
         <div class="dots" aria-hidden="true"></div>
       </div>
@@ -620,7 +664,7 @@ header.top{position:relative;top:auto}
         </div>
         <a class="btn" href="[LINK_CHECKOUT]" data-btn="comprar-topo" data-checkout>Comprar agora</a>
       </div>
-      <button type="button" class="ghost" data-btn="carrinho-topo"><i class="ph-bold ph-shopping-cart"></i>Adicionar ao carrinho</button>
+      <button type="button" class="ghost" data-btn="carrinho-topo" id="add-cart"><i class="ph-bold ph-shopping-cart"></i>Adicionar ao carrinho</button>
 
       <div class="stock">Em estoque, pronto para envio</div>
       <div class="seller seller-box">
@@ -894,6 +938,21 @@ header.top{position:relative;top:auto}
   <button type="button" class="ln" aria-label="Próxima foto"><i class="ph-bold ph-caret-right"></i></button>
   <span class="lc" id="lbc"></span>
 </div>
+<div class="cart-ov" id="cart-ov"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t" aria-hidden="true">
+  <div class="cart-h"><h2 id="cart-t">Seu carrinho</h2><button type="button" class="cart-x" aria-label="Fechar carrinho"><i class="ph-bold ph-x"></i></button></div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-f" id="cart-f">
+    <div class="cart-row"><span>Subtotal</span><b id="cart-sub">R$ 0,00</b></div>
+    <div class="cart-row cart-save" id="cart-save"></div>
+    <div class="cart-row muted"><span>Frete</span><span>Calculado no checkout</span></div>
+    <div class="cart-inst" id="cart-inst"></div>
+    <a class="btn cart-go" href="[LINK_CHECKOUT]" data-btn="finalizar-compra" data-checkout id="cart-go">Finalizar compra</a>
+    <button type="button" class="cart-keep">Continuar comprando</button>
+    <p class="cart-safe"><i class="ph-bold ph-lock-key"></i>Pagamento seguro: Pix ou cartão em até 6x sem juros</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sticky-buy" id="sticky" aria-hidden="true">
   <img src="img/g5.webp" width="48" height="48" alt="">
   <div class="t"><b>Compressor + Auxiliar de Partida</b><span>R$ 170,87 <s>R$ 600,00</s></span></div>
@@ -920,7 +979,7 @@ header.top{position:relative;top:auto}
   set(0);let t;sl.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>set(Math.round(sl.scrollLeft/sl.clientWidth)),60)},{passive:true});
   prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
   sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Enter')openLb(cur);});
-  document.querySelector('.zoom-btn').onclick=()=>openLb(cur);
+  
 
   // tela cheia
   const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbc');
@@ -993,7 +1052,7 @@ header.top{position:relative;top:auto}
   const utm=new URLSearchParams(location.search);
   document.addEventListener('click',e=>{const el=e.target.closest('[data-btn]');if(!el)return;
     dataLayer.push({event:'clique_botao',botao:el.dataset.btn});
-    if(el.hasAttribute('data-checkout')&&!el.getAttribute('href').startsWith('[')){
+    if(el.hasAttribute('data-checkout')&&el.id!=='cart-go'&&!el.getAttribute('href').startsWith('[')){
       const u=new URL(el.href,location.href);utm.forEach((v,k)=>{if(k.startsWith('utm_'))u.searchParams.set(k,v)});
       u.searchParams.set('qty',window.__qty());el.href=u.toString();}
   });
@@ -1006,6 +1065,43 @@ header.top{position:relative;top:auto}
 // cor: cinza indisponível
 (function(){const off=document.querySelector('.sw.off'),m=document.getElementById('cor-msg');
   off.addEventListener('click',()=>{m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');});})();
+
+// carrinho (guardado no navegador; finalizar leva ao checkout com a quantidade)
+(function(){
+  const PRICE=170.87,OLD=600,MAX=10,KEY='gp_cart_v1';
+  const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  let qty=+(localStorage.getItem(KEY)||0);
+  const $=id=>document.getElementById(id);
+  const body=$('cart-body'),foot=$('cart-f'),cnt=$('cart-count');
+  const save=()=>localStorage.setItem(KEY,qty);
+  function render(){
+    cnt.hidden=qty===0;cnt.textContent=qty;
+    if(!qty){body.innerHTML='<div class="cart-empty"><i class="ph-bold ph-shopping-cart"></i><b>Seu carrinho está vazio</b>Adicione o compressor para continuar.<br><button type="button" class="ghost" data-close>Ver o produto</button></div>';foot.hidden=true;return;}
+    foot.hidden=false;
+    body.innerHTML='<div class="ci"><img src="img/g5.webp" width="84" height="84" alt="Compressor Great Power vermelho"><div><h3>Compressor de Ar Portátil com Auxiliar de Partida 8000mAh</h3><div class="var">Cor: Vermelho</div><div class="row"><div class="cq"><button type="button" data-d="-1" aria-label="Diminuir">&minus;</button><output>'+qty+'</output><button type="button" data-d="1" aria-label="Aumentar">+</button></div><div class="pr"><s>'+fmt(OLD*qty)+'</s>'+fmt(PRICE*qty)+'</div></div><button type="button" class="rm" data-rm><i class="ph-bold ph-trash"></i>Remover</button></div></div>';
+    $('cart-sub').textContent=fmt(PRICE*qty);
+    $('cart-save').innerHTML='<span>Você economiza</span><span>'+fmt((OLD-PRICE)*qty)+'</span>';
+    $('cart-inst').innerHTML='ou <b>6x de '+fmt(Math.ceil(PRICE*qty/6*100)/100)+' sem juros</b> no cartão';
+    const go=$('cart-go');if(!go.getAttribute('href').startsWith('[')){const u=new URL(go.getAttribute('href').split('?')[0],location.href);u.searchParams.set('qty',qty);go.href=u.toString();}
+  }
+  let last=null;
+  function open(){last=document.activeElement;document.body.classList.add('cart-open');$('cart').setAttribute('aria-hidden','false');setTimeout(()=>document.querySelector('.cart-x').focus(),50);}
+  function close(){document.body.classList.remove('cart-open');$('cart').setAttribute('aria-hidden','true');if(last)last.focus();}
+  function toast(t){const el=$('toast');el.innerHTML='<i class="ph-bold ph-check-circle"></i>'+t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
+  $('add-cart').addEventListener('click',()=>{const n=window.__qty?window.__qty():1;qty=Math.min(MAX,qty+n);save();render();cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump');dataLayer.push({event:'add_to_cart',quantidade:n,valor:PRICE*n});setTimeout(open,350);});
+  document.querySelector('.cart-btn').addEventListener('click',open);
+  document.querySelector('.cart-x').addEventListener('click',close);
+  document.querySelector('.cart-keep').addEventListener('click',close);
+  $('cart-ov').addEventListener('click',close);
+  body.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),r=e.target.closest('[data-rm]'),c=e.target.closest('[data-close]');
+    if(d){qty=Math.max(0,Math.min(MAX,qty+ +d.dataset.d));save();render();}
+    if(r){qty=0;save();render();}
+    if(c)close();});
+  $('cart-go').addEventListener('click',e=>{dataLayer.push({event:'begin_checkout',quantidade:qty,valor:PRICE*qty});
+    if($('cart-go').getAttribute('href').startsWith('[')){e.preventDefault();toast('Checkout em configuração. Em breve!');}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cart-open'))close();});
+  render();
+})();
 </script>
 </body>
 </html>
