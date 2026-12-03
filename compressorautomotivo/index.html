@@ -598,6 +598,8 @@ header.top .icon-btn{width:44px;height:44px;font-size:21px}
 .cart-count[hidden]{display:none}
 .cart{box-shadow:none;visibility:hidden;transition:transform .5s var(--ease),visibility .5s}
 body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:visible}
+
+.cart-safe{margin-top:12px}
 </style>
 </head>
 <body ontouchstart="">
@@ -970,7 +972,6 @@ body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:vi
     <div class="cart-row"><span>Frete</span><span class="fg-badge sm">GRÁTIS</span></div>
     <div class="cart-inst" id="cart-inst"></div>
     <a class="btn cart-go" href="[LINK_CHECKOUT]" data-btn="finalizar-compra" data-checkout id="cart-go">Finalizar compra</a>
-    <button type="button" class="cart-keep">Continuar comprando</button>
     <p class="cart-safe"><i class="ph-bold ph-lock-key"></i>Pagamento seguro: Pix ou cartão em até 6x sem juros</p>
   </div>
 </aside>
@@ -1113,7 +1114,6 @@ body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:vi
   $('add-cart').addEventListener('click',()=>{const n=window.__qty?window.__qty():1;qty=Math.min(MAX,qty+n);save();render();cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump');dataLayer.push({event:'add_to_cart',quantidade:n,valor:PRICE*n});setTimeout(open,350);});
   document.querySelector('.cart-btn').addEventListener('click',open);
   document.querySelector('.cart-x').addEventListener('click',close);
-  document.querySelector('.cart-keep').addEventListener('click',close);
   $('cart-ov').addEventListener('click',close);
   body.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),r=e.target.closest('[data-rm]'),c=e.target.closest('[data-close]');
     if(d){qty=Math.max(0,Math.min(MAX,qty+ +d.dataset.d));save();render();}
