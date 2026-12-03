@@ -388,6 +388,47 @@ footer a{color:var(--txt)}
 .ghost i{font-size:22px}
 @media (hover:hover){.ghost:hover{background:#D0E1F9;color:#2968C8}}
 .btn:focus-visible,.ghost:focus-visible{outline-color:#3483FA}
+
+/* comparativo em colunas, coluna do produto em destaque */
+.cmp{display:grid;grid-template-columns:1.35fr 1.05fr 1fr 1fr;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 8px;margin-top:24px}
+.cc{display:flex;flex-direction:column}
+.cc .ch{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 10px 18px;text-align:center;font-size:15px;line-height:1.25;color:var(--txt-2)}
+.cc .ch>i{font-size:30px;color:#9A9A9A;width:52px;height:52px;border-radius:50%;background:#F3F3F3;display:grid;place-items:center}
+.cr{height:68px;display:flex;align-items:center;justify-content:center;border-top:1px solid #F0F0F0}
+.cc-lab .cr{justify-content:flex-start;gap:12px;padding-left:18px;font-weight:600;font-size:16px;color:var(--txt)}
+.cc-lab .cr i{font-size:20px;color:var(--acc);width:36px;height:36px;border-radius:10px;background:var(--tint);display:grid;place-items:center;flex:none}
+.cf{height:72px;display:flex;align-items:center;justify-content:center;border-top:1px solid #F0F0F0;font-weight:800;font-family:var(--head);font-stretch:112%;font-size:20px}
+.cf-m{color:#A0A0A0}
+.cf-lab{justify-content:flex-start;padding-left:18px;font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-2)}
+.cc-feat{position:relative;margin:-22px 0;background:#fff;border-radius:18px;box-shadow:0 0 0 2px var(--acc),0 30px 60px -28px rgba(245,62,45,.55);z-index:1;overflow:hidden}
+.cc-feat .ch{height:172px;background:var(--grad);color:#fff;padding-bottom:18px}
+.cc-feat .ch img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:14px;padding:4px;box-shadow:0 8px 18px -8px rgba(90,15,5,.6)}
+.cc-feat .ch b{font-size:17px}
+.cc-feat .badge{position:absolute;top:12px;right:12px;white-space:nowrap;background:#fff;color:var(--acc-d);font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
+.cc-feat .cr{border-top-color:#FBE4DE}
+.cc-feat .cf{height:94px;color:var(--acc-d);font-size:24px;border-top-color:#FBE4DE;background:var(--tint)}
+.mk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px}
+.mk-hot{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px rgba(245,62,45,.8)}
+.mk-ok{background:#E7F5EC;color:#1F8A4C}
+.mk-no{background:#F3F3F3;color:#B0B0B0;font-size:15px}
+.mk-dep{font-size:13px;font-weight:700;color:#7A7A7A;background:#F3F3F3;padding:5px 12px;border-radius:999px}
+@media (hover:hover){.cc-feat{transition:transform .6s var(--ease)}.cmp:hover .cc-feat{transform:translateY(-4px)}}
+@media (max-width:767px){
+  .cmp{grid-template-columns:1.25fr .95fr .9fr .9fr;padding:0 2px;border-radius:14px}
+  .cc .ch{height:118px;font-size:12px;padding:0 4px 12px;gap:6px}
+  .cc .ch>i{width:38px;height:38px;font-size:21px}
+  .cc-feat .ch{height:140px}
+  .cc-feat .ch img{width:48px;height:48px;border-radius:10px}
+  .cc-feat .ch b{font-size:13px}
+  .cc-feat .badge{top:8px;right:50%;transform:translateX(50%);font-size:10px;padding:2px 7px}
+  .cr{height:64px}
+  .cc-lab .cr{padding-left:8px;gap:0;font-size:13px;line-height:1.25}
+  .cc-lab .cr i{display:none}
+  .cf-lab{padding-left:8px;font-size:11px}
+  .cf{font-size:15px}.cc-feat .cf{font-size:17px;height:86px}
+  .mk{width:28px;height:28px;font-size:14px}
+  .mk-dep{font-size:11px;padding:4px 7px}
+}
 </style>
 </head>
 <body ontouchstart="">
@@ -650,17 +691,15 @@ footer a{color:var(--txt)}
       <h2>Troca três coisas por uma.</h2>
       <p>O que normalmente fica espalhado no carro, ou não fica em lugar nenhum.</p>
     </div>
-    <div class="vs-scroll rv">
-      <table class="versus">
-        <thead><tr><th></th><th class="us">Este aparelho</th><th>Compressor de tomada 12V</th><th>Cabo chupeta</th></tr></thead>
-        <tbody>
-          <tr><td>Enche pneu</td><td class="us"><i class="ph-bold ph-check-circle y" aria-label="Sim"></i></td><td><i class="ph-bold ph-check-circle y" aria-label="Sim"></i></td><td><i class="ph-bold ph-x-circle n" aria-label="Não"></i></td></tr>
-          <tr><td>Dá partida sozinho</td><td class="us"><i class="ph-bold ph-check-circle y" aria-label="Sim"></i></td><td><i class="ph-bold ph-x-circle n" aria-label="Não"></i></td><td><i class="ph-bold ph-x-circle n" aria-label="Não, precisa de outro carro"></i></td></tr>
-          <tr><td>Funciona sem fio no acendedor</td><td class="us"><i class="ph-bold ph-check-circle y" aria-label="Sim"></i></td><td><i class="ph-bold ph-x-circle n" aria-label="Não"></i></td><td><i class="ph-bold ph-x-circle n" aria-label="Não"></i></td></tr>
-          <tr><td>Para sozinho na pressão</td><td class="us"><i class="ph-bold ph-check-circle y" aria-label="Sim"></i></td><td>Depende</td><td><i class="ph-bold ph-x-circle n" aria-label="Não"></i></td></tr>
-          <tr><td>Carrega celular e ilumina</td><td class="us"><i class="ph-bold ph-check-circle y" aria-label="Sim"></i></td><td><i class="ph-bold ph-x-circle n" aria-label="Não"></i></td><td><i class="ph-bold ph-x-circle n" aria-label="Não"></i></td></tr>
-        </tbody>
-      </table>
+    <div class="cmp rv" role="table" aria-label="Comparativo">
+      <div class="cc cc-lab"><div class="ch"></div><div class="cr"><i class="ph-bold ph-tire"></i>Enche pneu</div><div class="cr"><i class="ph-bold ph-car-battery"></i>Dá partida sozinho</div><div class="cr"><i class="ph-bold ph-plug"></i>Funciona sem fio no acendedor</div><div class="cr"><i class="ph-bold ph-gauge"></i>Para sozinho na pressão</div><div class="cr"><i class="ph-bold ph-battery-charging"></i>Carrega celular e ilumina</div><div class="cf cf-lab">Total</div></div>
+      <div class="cc cc-feat">
+        <div class="ch"><span class="badge">4 em 1</span><img src="img/g5.webp" width="806" height="817" alt="" loading="lazy"><b>Este aparelho</b></div>
+        <div class="cr"><span class="mk mk-hot" aria-label="Sim"><i class="ph-bold ph-check"></i></span></div><div class="cr"><span class="mk mk-hot" aria-label="Sim"><i class="ph-bold ph-check"></i></span></div><div class="cr"><span class="mk mk-hot" aria-label="Sim"><i class="ph-bold ph-check"></i></span></div><div class="cr"><span class="mk mk-hot" aria-label="Sim"><i class="ph-bold ph-check"></i></span></div><div class="cr"><span class="mk mk-hot" aria-label="Sim"><i class="ph-bold ph-check"></i></span></div>
+        <div class="cf">5 de 5</div>
+      </div>
+      <div class="cc"><div class="ch"><i class="ph-bold ph-wind"></i><b>Compressor de tomada 12V</b></div><div class="cr"><span class="mk mk-ok" aria-label="Sim"><i class="ph-bold ph-check"></i></span></div><div class="cr"><span class="mk mk-no" aria-label="Não"><i class="ph-bold ph-x"></i></span></div><div class="cr"><span class="mk mk-no" aria-label="Não"><i class="ph-bold ph-x"></i></span></div><div class="cr"><span class="mk-dep">Depende</span></div><div class="cr"><span class="mk mk-no" aria-label="Não"><i class="ph-bold ph-x"></i></span></div><div class="cf cf-m">1 de 5</div></div>
+      <div class="cc"><div class="ch"><i class="ph-bold ph-link-simple"></i><b>Cabo chupeta</b></div><div class="cr"><span class="mk mk-no" aria-label="Não"><i class="ph-bold ph-x"></i></span></div><div class="cr"><span class="mk mk-no" aria-label="Não"><i class="ph-bold ph-x"></i></span></div><div class="cr"><span class="mk mk-no" aria-label="Não"><i class="ph-bold ph-x"></i></span></div><div class="cr"><span class="mk mk-no" aria-label="Não"><i class="ph-bold ph-x"></i></span></div><div class="cr"><span class="mk mk-no" aria-label="Não"><i class="ph-bold ph-x"></i></span></div><div class="cf cf-m">0 de 5</div></div>
     </div>
   </div>
 </section>
