@@ -457,6 +457,21 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
 .foot-brand p{max-width:42ch;font-size:14px}
 .cc-feat .ch b{letter-spacing:.01em}
 @media (max-width:767px){.gp-mark{height:20px}.gp-word b{font-size:15px}.gp-word small{font-size:6.4px}}
+
+/* chamada final: texto dentro de pílula clara, fundo laranja mantido */
+.hot .final-card{background:#F5F5F5;border-radius:32px;padding:44px 44px 40px;color:var(--txt);box-shadow:0 30px 60px -30px rgba(120,20,10,.55)}
+.hot .final-card .eyebrow,.hot .final-card .chev{color:var(--acc-d)}
+.hot .final-card h2{color:#222}
+.hot .final-card p{color:var(--txt-2)}
+.hot .final-card .price{color:var(--acc-d)}
+.hot .final-card .pix{color:var(--ok);background:#E7F5EC}
+.hot .final-card .install{color:var(--txt-2)}
+.hot .final-card .btn{background:#3483FA;color:#fff;width:100%;max-width:none}
+@media (hover:hover){.hot .final-card .btn:hover{background:#2968C8}}
+.final-card .gp{color:#1A1A1A}
+.final-card .gp-mark g{fill:#D9231F}
+.final-card .gp-mark g polygon:last-child{fill:#C0391A}
+@media (max-width:767px){.hot .final-card{padding:28px 22px;border-radius:24px}}
 </style>
 </head>
 <body ontouchstart="">
@@ -749,6 +764,22 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
   </div>
 </section>
 
+<!-- CTA FINAL -->
+<section class="hot">
+  <div class="wrap final">
+    <img src="img/g12.webp" width="1000" height="876" alt="Compressor com garras e todos os acessórios" loading="lazy" class="rv">
+    <div class="rv final-card">
+      <div class="final-logo"><span class="gp gp--row gp--white" role="img" aria-label="Great Power, Portable Compressor"><svg class="gp-mark " viewBox="0 0 443 260" aria-hidden="true"><g fill="currentColor"><polygon points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(120 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(240 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/></g></svg><span class="gp-word"><b>GREAT POWER</b><small>PORTABLE COMPRESSOR</small></span></span></div>
+      <span class="eyebrow"><span class="chev"></span>Fica no carro, resolve na hora</span>
+      <h2>Na próxima vez, você resolve sozinho.</h2>
+      <p>Compressor, auxiliar de partida, power bank e lanterna. Em estoque e com garantia.</p>
+      <div class="price">R$ [PREÇO]</div>
+      <div class="pix"><i class="ph-bold ph-qr-code"></i>R$ [PREÇO PIX] no Pix</div>
+      <div class="install">ou [N]x de R$ [PARCELA] sem juros</div>
+      <a class="btn" href="[LINK_CHECKOUT]" data-btn="comprar-final" data-checkout>Comprar agora</a>
+    </div>
+  </div>
+</section>
 <!-- FAQ -->
 <section class="alt" id="duvidas">
   <div class="wrap">
@@ -768,22 +799,6 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
   </div>
 </section>
 
-<!-- CTA FINAL -->
-<section class="hot">
-  <div class="wrap final">
-    <img src="img/g12.webp" width="1000" height="876" alt="Compressor com garras e todos os acessórios" loading="lazy" class="rv">
-    <div class="rv">
-      <div class="final-logo"><span class="gp gp--row gp--white" role="img" aria-label="Great Power, Portable Compressor"><svg class="gp-mark " viewBox="0 0 443 260" aria-hidden="true"><g fill="currentColor"><polygon points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(120 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(240 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/></g></svg><span class="gp-word"><b>GREAT POWER</b><small>PORTABLE COMPRESSOR</small></span></span></div>
-      <span class="eyebrow"><span class="chev"></span>Fica no carro, resolve na hora</span>
-      <h2>Na próxima vez, você resolve sozinho.</h2>
-      <p>Compressor, auxiliar de partida, power bank e lanterna. Em estoque e com garantia.</p>
-      <div class="price">R$ [PREÇO]</div>
-      <div class="pix"><i class="ph-bold ph-qr-code"></i>R$ [PREÇO PIX] no Pix</div>
-      <div class="install">ou [N]x de R$ [PARCELA] sem juros</div>
-      <a class="btn" href="[LINK_CHECKOUT]" data-btn="comprar-final" data-checkout>Comprar agora</a>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
