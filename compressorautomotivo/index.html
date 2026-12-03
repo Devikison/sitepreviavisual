@@ -583,6 +583,21 @@ body.cart-open{overflow:hidden}
 .fg-badge.sm{font-size:12px;margin:0;padding:2px 8px}
 .fg-txt{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#00A650;padding:1px 6px;border-radius:4px;margin-left:4px;vertical-align:1px}
 .sticky-buy .t span .fg-txt{color:#fff}
+
+/* faixa do topo padronizada e mais estreita */
+.notice{height:32px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;line-height:1;background:#D7301F}
+.notice i{margin:0;font-size:15px;vertical-align:0}
+header.top{background:linear-gradient(90deg,#F53E2D,#FF6533);box-shadow:none}
+header.top .wrap{height:56px}
+header.top nav{gap:4px;margin-right:-10px}
+header.top .icon-btn{width:44px;height:44px;font-size:21px}
+.logo{align-items:center}
+.cart-count{top:2px;right:0}
+@media (max-width:767px){.notice{font-size:12px;height:30px}header.top .wrap{height:52px}}
+
+.cart-count[hidden]{display:none}
+.cart{box-shadow:none;visibility:hidden;transition:transform .5s var(--ease),visibility .5s}
+body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:visible}
 </style>
 </head>
 <body ontouchstart="">
