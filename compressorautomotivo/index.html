@@ -663,6 +663,16 @@ header.top nav{justify-self:end}
 #frete-msg.ok{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 16px;border-radius:999px;background:rgba(0,166,80,.10);border:1px solid rgba(0,166,80,.22);color:#0B7A3E;font-weight:600;font-size:13.5px;line-height:1.35}
 #frete-msg.ok i{font-size:17px;color:#00A650;flex:none}
 @media (max-width:767px){#frete-msg.ok{border-radius:16px}}
+
+/* cores disponíveis e carrinho por cor */
+.colors-note.ok{color:#0B7A3E}
+.colors-note.ok i{color:#00A650}
+.var{display:flex;align-items:center;gap:6px}
+.dotc{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.dotc-vermelho{background:linear-gradient(135deg,#E23B2E,#B82318)}
+.dotc-cinza{background:linear-gradient(135deg,#8E96A3,#5E6672)}
+
+.cq button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 </head>
 <body ontouchstart="">
@@ -731,10 +741,10 @@ header.top nav{justify-self:end}
       <div class="colors">
         <div class="colors-h">Cor: <b id="cor-nome">Vermelho</b></div>
         <div class="swatches" role="radiogroup" aria-label="Cor">
-          <button type="button" class="sw" role="radio" aria-checked="true" aria-label="Vermelho, disponível" data-btn="cor-vermelho"><span style="background:linear-gradient(135deg,#E23B2E,#B82318)"></span></button>
-          <button type="button" class="sw off" role="radio" aria-checked="false" aria-disabled="true" aria-label="Cinza, indisponível" title="Cinza: esgotado" data-btn="cor-cinza"><span style="background:linear-gradient(135deg,#8E96A3,#5E6672)"></span></button>
+          <button type="button" class="sw" role="radio" aria-checked="true" aria-label="Vermelho, disponível" data-btn="cor-vermelho" data-cor="Vermelho"><span style="background:linear-gradient(135deg,#E23B2E,#B82318)"></span></button>
+          <button type="button" class="sw" role="radio" aria-checked="false" aria-label="Cinza, disponível" data-btn="cor-cinza" data-cor="Cinza"><span style="background:linear-gradient(135deg,#8E96A3,#5E6672)"></span></button>
         </div>
-        <p class="colors-note" id="cor-msg"><i class="ph-bold ph-fire"></i>Cinza indisponível: vendeu rápido. O vermelho ainda está em estoque.</p>
+        <p class="colors-note ok" id="cor-msg"><i class="ph-fill ph-check-circle"></i>Duas cores em estoque. Escolha a sua.</p>
       </div>
       <ul class="funcs">
         <li><i class="ph-bold ph-tire"></i>Compressor digital</li>
@@ -1071,24 +1081,45 @@ header.top nav{justify-self:end}
 <script>
 // galeria: miniaturas, pontos, setas, contador, arraste e tela cheia
 (function(){
-  const sl=document.getElementById('slides'),imgs=[...sl.querySelectorAll('img')],N=imgs.length;
+  const sl=document.getElementById('slides');
+  const RED=[...sl.querySelectorAll('img')].map(im=>({src:im.getAttribute('src'),w:im.getAttribute('width'),h:im.getAttribute('height'),alt:im.alt}));
+  const GRAY=[
+    ['gg1.webp',778,783,'Compressor de ar portátil cinza com visor digital e todos os acessórios do kit'],
+    ['gg2.webp',785,824,'Medidas do aparelho cinza: 11 cm de largura, 19 cm de altura e 5 cm de espessura'],
+    ['gg3.webp',800,800,'Aparelho cinza enchendo pneu, com tempos médios para carro, moto, bicicleta e bola'],
+    ['gg4.webp',800,800,'Aparelho cinza dando partida no motor do carro'],
+    ['gg5.webp',800,800,'Células de bateria de lítio do aparelho'],
+    ['gg6.webp',800,800,'Aparelho cinza carregando um celular pelo cabo USB'],
+    ['gg7.webp',800,800,'Lanterna do aparelho cinza acesa sobre uma mesa'],
+    ['gg8.webp',800,800,'Aparelho cinza com as garras ligadas na bateria do carro']
+  ].map(([f,w,h,alt])=>({src:'img/'+f,w,h,alt}));
+  const SETS={Vermelho:RED,Cinza:GRAY};
   const th=document.querySelector('.thumbs'),dots=document.querySelector('.dots'),cnt=document.getElementById('gcount');
   const prev=document.querySelector('.nav-btn.prev'),next=document.querySelector('.nav-btn.next');
-  let cur=0;
+  let cur=0,list=RED,imgs=[],N=0;
   const go=i=>{i=Math.max(0,Math.min(N-1,i));sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'});};
-  imgs.forEach((im,i)=>{
-    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));
-    b.innerHTML='<img src="'+im.getAttribute('src')+'" alt="" width="76" height="76" loading="lazy">';
-    b.onclick=()=>go(i);th.appendChild(b);dots.appendChild(document.createElement('span'));
-    im.addEventListener('click',()=>openLb(i));
-  });
   const set=i=>{cur=i;[...th.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));
     cnt.textContent=(i+1)+' / '+N;prev.disabled=i===0;next.disabled=i===N-1;
     const t=th.children[i];if(t&&th.scrollHeight>th.clientHeight)th.scrollTo({top:t.offsetTop-th.clientHeight/2+38,behavior:'smooth'});};
-  set(0);let t;sl.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>set(Math.round(sl.scrollLeft/sl.clientWidth)),60)},{passive:true});
+  function build(L,first){
+    list=L;N=L.length;
+    if(!first){sl.innerHTML=L.map((x,i)=>'<img src="'+x.src+'" width="'+x.w+'" height="'+x.h+'" alt="'+x.alt+'"'+(i?' loading="lazy"':'')+'>').join('');}
+    imgs=[...sl.querySelectorAll('img')];th.innerHTML='';dots.innerHTML='';
+    imgs.forEach((im,i)=>{
+      const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));
+      b.innerHTML='<img src="'+im.getAttribute('src')+'" alt="" width="76" height="76" loading="lazy">';
+      b.onclick=()=>go(i);th.appendChild(b);dots.appendChild(document.createElement('span'));
+      im.addEventListener('click',()=>openLb(i));
+    });
+    sl.scrollTo({left:0,behavior:'auto'});th.scrollTop=0;set(0);
+  }
+  build(RED,true);
+  window.__gallery=c=>{if(SETS[c]&&SETS[c]!==list)build(SETS[c]);};
+  window.__colorImg=c=>(SETS[c]||RED)[0].src;
+  GRAY.forEach(x=>{const i=new Image();i.src=x.src;});
+  let t;sl.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>set(Math.round(sl.scrollLeft/sl.clientWidth)),60)},{passive:true});
   prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
   sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Enter')openLb(cur);});
-  
 
   // tela cheia
   const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbc');
@@ -1163,7 +1194,7 @@ header.top nav{justify-self:end}
     dataLayer.push({event:'clique_botao',botao:el.dataset.btn});
     if(el.hasAttribute('data-checkout')&&el.id!=='cart-go'&&!el.getAttribute('href').startsWith('[')){
       const u=new URL(el.href,location.href);utm.forEach((v,k)=>{if(k.startsWith('utm_'))u.searchParams.set(k,v)});
-      u.searchParams.set('qty',window.__qty());el.href=u.toString();}
+      u.searchParams.set('qty',window.__qty());if(window.__cor)u.searchParams.set('cor',window.__cor());el.href=u.toString();}
   });
 })();
 
@@ -1171,41 +1202,48 @@ header.top nav{justify-self:end}
 (function(){const ds=document.querySelectorAll('.faq details');
   ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false;});}));})();
 
-// cor: cinza indisponível
-(function(){const off=document.querySelector('.sw.off'),m=document.getElementById('cor-msg');
-  off.addEventListener('click',()=>{m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');});})();
+// cor: troca a galeria e vale para o carrinho e o checkout
+(function(){const sws=[...document.querySelectorAll('.sw[data-cor]')],nm=document.getElementById('cor-nome');
+  window.__cor=()=>nm.textContent;
+  const pick=b=>{sws.forEach(x=>{x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1;});nm.textContent=b.dataset.cor;window.__gallery&&window.__gallery(b.dataset.cor);dataLayer.push({event:'escolher_cor',cor:b.dataset.cor});};
+  sws.forEach((b,i)=>{b.tabIndex=i?-1:0;b.addEventListener('click',()=>pick(b));
+    b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=sws[(i+(e.key==='ArrowRight'?1:-1)+sws.length)%sws.length];pick(n);n.focus();}});});})();
 
-// carrinho (guardado no navegador; finalizar leva ao checkout com a quantidade)
+// carrinho por cor (guardado no navegador; finalizar leva ao checkout com a quantidade de cada cor)
 (function(){
-  const PRICE=170.87,OLD=600,MAX=10,KEY='gp_cart_v1';
+  const PRICE=170.87,OLD=600,MAX=10,KEY='gp_cart_v2',COLORS=['Vermelho','Cinza'];
   const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-  let qty=+(localStorage.getItem(KEY)||0);
+  let cart={};try{cart=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){cart={};}
+  const old=+(localStorage.getItem('gp_cart_v1')||0);if(old&&!Object.keys(cart).length){cart={Vermelho:old};}localStorage.removeItem('gp_cart_v1');
+  const total=()=>COLORS.reduce((t,c)=>t+(cart[c]||0),0);
   const $=id=>document.getElementById(id);
   const body=$('cart-body'),foot=$('cart-f'),cnt=$('cart-count');
-  const save=()=>localStorage.setItem(KEY,qty);
+  const save=()=>localStorage.setItem(KEY,JSON.stringify(cart));
+  const img=c=>window.__colorImg?window.__colorImg(c):'img/g5.webp';
   function render(){
-    cnt.hidden=qty===0;cnt.textContent=qty;
-    if(!qty){body.innerHTML='<div class="cart-empty"><i class="ph-bold ph-shopping-cart"></i><b>Seu carrinho está vazio</b>Adicione o compressor para continuar.<br><button type="button" class="ghost" data-close>Ver o produto</button></div>';foot.hidden=true;return;}
+    const q=total();cnt.hidden=q===0;cnt.textContent=q;
+    if(!q){body.innerHTML='<div class="cart-empty"><i class="ph-bold ph-shopping-cart"></i><b>Seu carrinho está vazio</b>Adicione o compressor para continuar.<br><button type="button" class="ghost" data-close>Ver o produto</button></div>';foot.hidden=true;return;}
     foot.hidden=false;
-    body.innerHTML='<div class="ci"><img src="img/g5.webp" width="84" height="84" alt="Compressor Great Power vermelho"><div><h3>Compressor de Ar Portátil com Auxiliar de Partida 8000mAh</h3><div class="var">Cor: Vermelho</div><div class="row"><div class="cq"><button type="button" data-d="-1" aria-label="Diminuir">&minus;</button><output>'+qty+'</output><button type="button" data-d="1" aria-label="Aumentar">+</button></div><div class="pr"><s>'+fmt(OLD*qty)+'</s>'+fmt(PRICE*qty)+'</div></div><button type="button" class="rm" data-rm><i class="ph-bold ph-trash"></i>Remover</button></div></div>';
-    $('cart-sub').textContent=fmt(PRICE*qty);
-    $('cart-save').innerHTML='<span>Você economiza</span><span>'+fmt((OLD-PRICE)*qty)+'</span>';
-    $('cart-inst').innerHTML='ou <b>6x de '+fmt(Math.ceil(PRICE*qty/6*100)/100)+' sem juros</b> no cartão';
-    const go=$('cart-go');if(!go.getAttribute('href').startsWith('[')){const u=new URL(go.getAttribute('href').split('?')[0],location.href);u.searchParams.set('qty',qty);go.href=u.toString();}
+    body.innerHTML=COLORS.filter(c=>cart[c]>0).map(c=>{const n=cart[c];return '<div class="ci" data-c="'+c+'"><img src="'+img(c)+'" width="84" height="84" alt="Compressor Great Power '+c.toLowerCase()+'"><div><h3>Compressor de Ar Portátil com Auxiliar de Partida 8000mAh</h3><div class="var"><span class="dotc dotc-'+c.toLowerCase()+'"></span>Cor: '+c+'</div><div class="row"><div class="cq"><button type="button" data-d="-1" aria-label="Diminuir '+c+'">&minus;</button><output>'+n+'</output><button type="button" data-d="1" aria-label="Aumentar '+c+'"'+(q>=MAX?' disabled':'')+'>+</button></div><div class="pr"><s>'+fmt(OLD*n)+'</s>'+fmt(PRICE*n)+'</div></div><button type="button" class="rm" data-rm><i class="ph-bold ph-trash"></i>Remover</button></div></div>';}).join('');
+    $('cart-sub').textContent=fmt(PRICE*q);
+    $('cart-save').innerHTML='<span>Você economiza</span><span>'+fmt((OLD-PRICE)*q)+'</span>';
+    $('cart-inst').innerHTML='ou <b>6x de '+fmt(Math.ceil(PRICE*q/6*100)/100)+' sem juros</b> no cartão';
+    const go=$('cart-go');if(!go.getAttribute('href').startsWith('[')){const u=new URL(go.getAttribute('href').split('?')[0],location.href);u.searchParams.set('qty',q);COLORS.forEach(c=>{if(cart[c])u.searchParams.set('qty_'+c.toLowerCase(),cart[c]);});go.href=u.toString();}
   }
   let last=null;
   function open(){last=document.activeElement;document.body.classList.add('cart-open');$('cart').setAttribute('aria-hidden','false');setTimeout(()=>document.querySelector('.cart-x').focus(),50);}
   function close(){document.body.classList.remove('cart-open');$('cart').setAttribute('aria-hidden','true');if(last)last.focus();}
   function toast(t){const el=$('toast');el.innerHTML='<i class="ph-bold ph-check-circle"></i>'+t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
-  $('add-cart').addEventListener('click',()=>{const n=window.__qty?window.__qty():1;qty=Math.min(MAX,qty+n);save();render();cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump');dataLayer.push({event:'add_to_cart',quantidade:n,valor:PRICE*n});setTimeout(open,350);});
+  $('add-cart').addEventListener('click',()=>{const c=window.__cor?window.__cor():'Vermelho';const n=Math.min(window.__qty?window.__qty():1,MAX-total());
+    if(n>0){cart[c]=(cart[c]||0)+n;save();}render();cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump');dataLayer.push({event:'add_to_cart',cor:c,quantidade:n,valor:PRICE*n});setTimeout(open,350);});
   document.querySelector('.cart-btn').addEventListener('click',open);
   document.querySelector('.cart-x').addEventListener('click',close);
   $('cart-ov').addEventListener('click',close);
-  body.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),r=e.target.closest('[data-rm]'),c=e.target.closest('[data-close]');
-    if(d){qty=Math.max(0,Math.min(MAX,qty+ +d.dataset.d));save();render();}
-    if(r){qty=0;save();render();}
+  body.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),r=e.target.closest('[data-rm]'),c=e.target.closest('[data-close]'),it=e.target.closest('[data-c]');
+    if(d&&it){const k=it.dataset.c,v=+d.dataset.d;if(v>0&&total()>=MAX)return;cart[k]=Math.max(0,(cart[k]||0)+v);if(!cart[k])delete cart[k];save();render();}
+    if(r&&it){delete cart[it.dataset.c];save();render();}
     if(c)close();});
-  $('cart-go').addEventListener('click',e=>{dataLayer.push({event:'begin_checkout',quantidade:qty,valor:PRICE*qty});
+  $('cart-go').addEventListener('click',e=>{dataLayer.push({event:'begin_checkout',quantidade:total(),valor:PRICE*total(),cores:JSON.stringify(cart)});
     if($('cart-go').getAttribute('href').startsWith('[')){e.preventDefault();toast('Checkout em configuração. Em breve!');}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cart-open'))close();});
   render();
