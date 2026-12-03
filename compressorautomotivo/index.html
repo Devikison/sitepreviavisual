@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Montserrat:wght@600;800&family=Figtree:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <link rel="preload" as="image" href="img/g5.webp" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"Compressor de Ar Portátil com Auxiliar de Partida 8000mAh","image":["https://www.sitepreviavisual.site/compressorautomotivo/img/g5.webp","https://www.sitepreviavisual.site/compressorautomotivo/img/g12.webp"],"description":"Compressor de ar digital 150 PSI, auxiliar de partida 12V, power bank USB e lanterna LED. Bateria de 8000mAh.","sku":"[SKU]","brand":{"@type":"Brand","name":"Great Power"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":"170.87","availability":"https://schema.org/InStock","url":"https://www.sitepreviavisual.site/compressorautomotivo/"}}
@@ -519,6 +520,20 @@ header.top{position:relative;top:auto}
 .rating .stars{color:#3B82F6;font-size:22px;letter-spacing:2px;line-height:1}
 .rating .rc{font-size:15px;color:#3483FA;font-weight:600}
 @media (hover:hover){.rating:hover .rc{text-decoration:underline}}
+
+/* reputação da loja */
+.seller-box{display:block}
+.seller-top{display:flex;align-items:center;gap:14px}
+.rep{margin-top:14px;padding-top:14px;border-top:1px solid #F0F0F0}
+.rep-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:end}
+.rep-bar span{height:7px;border-radius:2px}
+.rep-bar span:nth-child(1){background:#FDE2E2}.rep-bar span:nth-child(2){background:#FEE9DF}.rep-bar span:nth-child(3){background:#FFF6D6}.rep-bar span:nth-child(4){background:#EEF7E3}
+.rep-bar .on{background:#00A650;height:11px}
+.rep-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;text-align:center;gap:6px}
+.rep-stats b{display:block;font-size:18px;line-height:26px}
+.rep-stats small{display:block;font-size:14px;color:#737373;line-height:1.3;margin-top:4px}
+.ri{position:relative;display:inline-block;font-size:24px;line-height:26px;color:#333}
+.ri .ok{position:absolute;right:-7px;bottom:-1px;font-size:13px;color:#00A650;background:#fff;border-radius:50%}
 </style>
 </head>
 <body ontouchstart="">
@@ -608,9 +623,19 @@ header.top{position:relative;top:auto}
       <button type="button" class="ghost" data-btn="carrinho-topo"><i class="ph-bold ph-shopping-cart"></i>Adicionar ao carrinho</button>
 
       <div class="stock">Em estoque, pronto para envio</div>
-      <div class="seller">
+      <div class="seller seller-box">
+        <div class="seller-top">
         <span class="seller-mark"><svg class="gp-mark " viewBox="0 0 443 260" aria-hidden="true"><g fill="#D9231F"><polygon points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(120 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/></g><polygon fill="#C0391A" transform="translate(240 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/></svg></span>
         <div><b>Great Power</b><span class="official"><i class="ph-bold ph-seal-check"></i>Loja oficial</span><small>Vendido e garantido pela própria marca</small></div>
+        </div>
+        <div class="rep" aria-label="Reputação da loja: nível máximo">
+          <div class="rep-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="on"></span></div>
+          <div class="rep-stats">
+            <div><b>+1000</b><small>Vendas</small></div>
+            <div><span class="ri"><i class="ph-bold ph-chat-centered-text"></i><i class="ph-fill ph-check-circle ok"></i></span><small>Bom atendimento</small></div>
+            <div><span class="ri"><i class="ph-bold ph-timer"></i><i class="ph-fill ph-check-circle ok"></i></span><small>Entrega no prazo</small></div>
+          </div>
+        </div>
       </div>
 
       <div class="ship">
