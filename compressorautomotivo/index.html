@@ -484,6 +484,10 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
 
 /* etiquetas técnicas legíveis */
 .cell .k{display:inline-flex;align-items:center;font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:0;color:#B8281A;background:var(--tint);border:1px solid #FFD9CF;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+
+/* faixa do topo fica só no topo, não acompanha a rolagem */
+header.top{position:relative;top:auto}
+.gallery{top:24px}
 </style>
 </head>
 <body ontouchstart="">
@@ -496,7 +500,6 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:var(
     <nav>
       <a class="icon-btn hide-m" href="#ficha" aria-label="Ficha técnica" data-btn="nav-ficha"><i class="ph-bold ph-list-checks"></i></a>
       <a class="icon-btn" href="#duvidas" aria-label="Dúvidas" data-btn="nav-faq"><i class="ph-bold ph-question"></i></a>
-      <a class="icon-btn" href="[LINK_CARRINHO]" aria-label="Carrinho" data-btn="nav-carrinho"><i class="ph-bold ph-shopping-bag"></i></a>
     </nav>
   </div>
 </header>
