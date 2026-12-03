@@ -600,6 +600,19 @@ header.top .icon-btn{width:44px;height:44px;font-size:21px}
 body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:visible}
 
 .cart-safe{margin-top:12px}
+
+/* topo do carrinho: monograma + título menor */
+.cart-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.cart-brand .gp-mark{height:22px}
+.cart-h h2{font-family:var(--body);font-stretch:100%;font-size:17px;font-weight:700;letter-spacing:0}
+/* caixa de preço em azul sutil */
+.price-box{background:#F3F8FF;border-color:#DCE9FC}
+/* sombra sutil, cartões soltos do fundo (padrão e-commerce) */
+:root{--lift:0 1px 2px rgba(20,20,20,.04),0 8px 22px -12px rgba(20,20,20,.16)}
+.scene,.cell,.box,.price-box,.seller,.faq details,.cmp,.reviews-slot .card,.funcs li,.stage,.step img,.thumbs button,.assure div i{box-shadow:var(--lift)}
+.scene,.cell,.box,.seller,.faq details,.cmp,.funcs li{border-color:#ECECEC}
+.assure div i{box-shadow:none}
+@media (hover:hover){.scene,.cell,.funcs li{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}.scene:hover,.cell:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,20,20,.05),0 18px 34px -16px rgba(20,20,20,.22)}}
 </style>
 </head>
 <body ontouchstart="">
@@ -964,7 +977,7 @@ body.cart-open .cart{box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);visibility:vi
 </div>
 <div class="cart-ov" id="cart-ov"></div>
 <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t" aria-hidden="true">
-  <div class="cart-h"><h2 id="cart-t">Seu carrinho</h2><button type="button" class="cart-x" aria-label="Fechar carrinho"><i class="ph-bold ph-x"></i></button></div>
+  <div class="cart-h"><div class="cart-brand"><svg class="gp-mark" viewBox="0 0 443 260" aria-hidden="true"><g fill="currentColor"><polygon points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(120 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(240 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/></g></svg><h2 id="cart-t">Seu carrinho</h2></div><button type="button" class="cart-x" aria-label="Fechar carrinho"><i class="ph-bold ph-x"></i></button></div>
   <div class="cart-body" id="cart-body"></div>
   <div class="cart-f" id="cart-f">
     <div class="cart-row"><span>Subtotal</span><b id="cart-sub">R$ 0,00</b></div>
