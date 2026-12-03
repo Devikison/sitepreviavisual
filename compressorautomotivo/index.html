@@ -578,11 +578,16 @@ body.cart-open{overflow:hidden}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#222;color:#fff;font-weight:600;font-size:15px;padding:12px 18px;border-radius:10px;z-index:95;opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);display:flex;gap:8px;align-items:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast i{color:#5FD08E;font-size:18px}
+
+.fg-badge{display:inline-block;background:#00A650;color:#fff;font-weight:800;font-size:14px;letter-spacing:.02em;padding:3px 9px;border-radius:5px;margin:6px 0 4px;line-height:1.4}
+.fg-badge.sm{font-size:12px;margin:0;padding:2px 8px}
+.fg-txt{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#00A650;padding:1px 6px;border-radius:4px;margin-left:4px;vertical-align:1px}
+.sticky-buy .t span .fg-txt{color:#fff}
 </style>
 </head>
 <body ontouchstart="">
 
-<div class="notice"><i class="ph-bold ph-package"></i>Em estoque, envio rápido para todo o Brasil</div>
+<div class="notice"><i class="ph-bold ph-truck"></i>Frete grátis para todo o Brasil. Em estoque, envio rápido</div>
 
 <header class="top">
   <div class="wrap">
@@ -636,6 +641,7 @@ body.cart-open{overflow:hidden}
       <div class="price-box">
         <div class="old">De R$ 600,00 <span class="off">-72%</span></div>
         <div class="price">R$ 170,87</div>
+        <div class="fg-badge">FRETE GRÁTIS</div>
         <div class="install">ou <b>6x de R$ 28,48 sem juros</b> no cartão</div>
         <div class="save">Você economiza R$ 429,13</div>
         <div class="paylist"><span><i class="ph-bold ph-pix-logo"></i>Pix</span><span><i class="ph-bold ph-credit-card"></i>Cartão em até 6x sem juros</span></div>
@@ -695,7 +701,7 @@ body.cart-open{overflow:hidden}
         <div><i class="ph-bold ph-shield-check"></i><span><b>Garantia de 30 dias</b>Contra defeito de fabricação</span></div>
         <div><i class="ph-bold ph-lock-key"></i><span><b>Compra segura</b>Pix ou cartão em até 6x</span></div>
         <div><i class="ph-bold ph-arrows-counter-clockwise"></i><span><b>Troca facilitada</b>7 dias para devolver, conforme o CDC</span></div>
-        <div><i class="ph-bold ph-truck"></i><span><b>Envio do estoque</b>Postagem em até [N] dia útil</span></div>
+        <div><i class="ph-bold ph-truck"></i><span><b>Frete grátis</b>Para todo o Brasil</span></div>
       </div>
     </div>
   </div>
@@ -898,6 +904,7 @@ body.cart-open{overflow:hidden}
       <p>Compressor, auxiliar de partida, power bank e lanterna. Em estoque e com garantia.</p>
       <div class="old">De R$ 600,00 <span class="off">-72%</span></div>
       <div class="price">R$ 170,87</div>
+      <div class="fg-badge">FRETE GRÁTIS</div>
       <div class="install">ou <b>6x de R$ 28,48 sem juros</b> no cartão ou Pix</div>
       <a class="btn" href="[LINK_CHECKOUT]" data-btn="comprar-final" data-checkout>Comprar agora</a>
     </div>
@@ -917,7 +924,7 @@ body.cart-open{overflow:hidden}
       <details name="faq"><summary>Ele para sozinho?</summary><div class="ans">Sim. Você define a pressão no visor e ele desliga ao chegar no valor. Não tem risco de encher demais por distração.</div></details>
       <details name="faq"><summary>Serve para bola, bicicleta e boia?</summary><div class="ans">Serve. O kit traz bico de agulha para bola, bico de rosca para pneu de carro, moto e bicicleta, e cones para boia e colchão inflável.</div></details>
       <details name="faq"><summary>Qual a garantia?</summary><div class="ans">30 dias contra defeito de fabricação, além dos 7 dias de arrependimento garantidos pelo Código de Defesa do Consumidor.</div></details>
-      <details name="faq"><summary>Em quanto tempo chega?</summary><div class="ans">O produto está em estoque e é postado em até <span class="ph">[N]</span> dia útil. O prazo de entrega aparece no cálculo de frete com o seu CEP.</div></details>
+      <details name="faq"><summary>Em quanto tempo chega?</summary><div class="ans">O produto está em estoque e o frete é grátis para todo o Brasil. O prazo de entrega para o seu CEP aparece no checkout.</div></details>
     </div>
   </div>
 </section>
@@ -945,7 +952,7 @@ body.cart-open{overflow:hidden}
   <div class="cart-f" id="cart-f">
     <div class="cart-row"><span>Subtotal</span><b id="cart-sub">R$ 0,00</b></div>
     <div class="cart-row cart-save" id="cart-save"></div>
-    <div class="cart-row muted"><span>Frete</span><span>Calculado no checkout</span></div>
+    <div class="cart-row"><span>Frete</span><span class="fg-badge sm">GRÁTIS</span></div>
     <div class="cart-inst" id="cart-inst"></div>
     <a class="btn cart-go" href="[LINK_CHECKOUT]" data-btn="finalizar-compra" data-checkout id="cart-go">Finalizar compra</a>
     <button type="button" class="cart-keep">Continuar comprando</button>
@@ -955,7 +962,7 @@ body.cart-open{overflow:hidden}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sticky-buy" id="sticky" aria-hidden="true">
   <img src="img/g5.webp" width="48" height="48" alt="">
-  <div class="t"><b>Compressor + Auxiliar de Partida</b><span>R$ 170,87 <s>R$ 600,00</s></span></div>
+  <div class="t"><b>Compressor + Auxiliar de Partida</b><span>R$ 170,87 <em class="fg-txt">Frete grátis</em></span></div>
   <a class="btn" href="[LINK_CHECKOUT]" data-btn="comprar-barra" data-checkout tabindex="-1">Comprar</a>
 </div>
 
@@ -1010,7 +1017,7 @@ body.cart-open{overflow:hidden}
   const c=document.getElementById('cep'),m=document.getElementById('frete-msg');
   c.addEventListener('input',()=>{let v=c.value.replace(/\D/g,'').slice(0,8);c.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;});
   document.getElementById('frete').addEventListener('submit',e=>{e.preventDefault();
-    m.textContent=c.value.replace(/\D/g,'').length===8?'[INTEGRAR] Aqui aparecem as opções de frete da sua plataforma.':'Digite os 8 números do CEP.';});
+    m.textContent=c.value.replace(/\D/g,'').length===8?'Frete grátis para o CEP '+c.value+'. O prazo de entrega aparece no checkout.':'Digite os 8 números do CEP.';});
 })();
 
 // simulador do visor
