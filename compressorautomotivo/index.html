@@ -673,6 +673,11 @@ header.top nav{justify-self:end}
 .dotc-cinza{background:linear-gradient(135deg,#8E96A3,#5E6672)}
 
 .cq button:disabled{opacity:.35;cursor:not-allowed}
+
+/* fundos das seções: alternância branco e cinza claro */
+section.bg-w{background:#fff}
+section.bg-g{background:#F5F5F5}
+footer{background:#fff}
 </style>
 </head>
 <body ontouchstart="">
@@ -799,7 +804,7 @@ header.top nav{justify-self:end}
 </div>
 
 <!-- PROBLEMA -->
-<section class="alt">
+<section class="bg-g">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow"><span class="chev"></span>Quando acontece</span>
@@ -828,7 +833,7 @@ header.top nav{justify-self:end}
 </section>
 
 <!-- 4 FUNÇÕES -->
-<section>
+<section class="bg-w">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow"><span class="chev"></span>Um aparelho, quatro usos</span>
@@ -871,35 +876,9 @@ header.top nav{justify-self:end}
   </div>
 </section>
 
-<!-- SIMULADOR LCD (elemento-assinatura) -->
-<section class="calcsec" id="pressao">
-  <div class="wrap calc">
-    <div class="rv">
-      <span class="eyebrow"><span class="chev"></span>Simule no visor</span>
-      <h2 style="font-size:clamp(30px,4vw,50px);margin-top:12px">Escolha o que vai encher.</h2>
-      <div class="veh" role="group" aria-label="Escolha o tipo">
-        <button type="button" aria-pressed="true" data-v="carro"><i class="ph-bold ph-car-profile"></i>Carro</button>
-        <button type="button" aria-pressed="false" data-v="suv"><i class="ph-bold ph-jeep"></i>SUV e picape</button>
-        <button type="button" aria-pressed="false" data-v="moto"><i class="ph-bold ph-motorcycle"></i>Moto</button>
-        <button type="button" aria-pressed="false" data-v="bike"><i class="ph-bold ph-bicycle"></i>Bicicleta</button>
-        <button type="button" aria-pressed="false" data-v="bola"><i class="ph-bold ph-soccer-ball"></i>Bola</button>
-      </div>
-      <p class="calc-note" id="calc-note"></p>
-      <div class="time-line"><i class="ph-bold ph-hand-tap"></i>Ajusta no + e no &minus;, aperta e espera ele parar sozinho.</div>
-    </div>
-    <div class="device rv" aria-live="polite">
-      <div class="screen">
-        <div class="row"><span id="lcd-ico" class="on">CARRO</span><span class="on">&#9646;&#9646;&#9646;&#9647;</span></div>
-        <div class="readout"><span class="ghost-digits" aria-hidden="true">888</span><span id="lcd">32</span></div>
-        <div class="units"><span>BAR</span><span class="on" id="u-psi">PSI</span><span>KPA</span><span>KG/CM²</span></div>
-      </div>
-      <div class="keys" aria-hidden="true"><span>+</span><span>&minus;</span><span>M</span><span>&#9788;</span><span>&#9211;</span></div>
-    </div>
-  </div>
-</section>
 
 <!-- PASSO A PASSO -->
-<section>
+<section class="bg-g">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow"><span class="chev"></span>Como usar</span>
@@ -915,7 +894,7 @@ header.top nav{justify-self:end}
 </section>
 
 <!-- FICHA + CAIXA -->
-<section class="alt" id="ficha">
+<section class="bg-w" id="ficha">
   <div class="wrap specs-grid">
     <div class="rv">
       <div class="sec-head" style="margin-bottom:24px">
@@ -948,7 +927,7 @@ header.top nav{justify-self:end}
 </section>
 
 <!-- COMPARATIVO -->
-<section>
+<section class="bg-g">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow"><span class="chev"></span>Por que este</span>
@@ -969,7 +948,7 @@ header.top nav{justify-self:end}
 </section>
 
 <!-- DEPOIMENTOS: área reservada -->
-<section style="padding-top:0" id="avaliacoes">
+<section class="bg-w" id="avaliacoes">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow"><span class="chev"></span>Quem já usa</span>
@@ -1024,7 +1003,7 @@ header.top nav{justify-self:end}
   </div>
 </section>
 <!-- FAQ -->
-<section class="alt" id="duvidas">
+<section class="bg-g" id="duvidas">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow"><span class="chev"></span>Dúvidas</span>
@@ -1153,26 +1132,6 @@ header.top nav{justify-self:end}
     const ok=c.value.replace(/\D/g,'').length===8;m.classList.toggle('ok',ok);m.innerHTML=ok?'<i class="ph-fill ph-check-circle"></i><span>Frete grátis para o CEP '+c.value+'. Prazo de entrega no checkout.</span>':'Digite os 8 números do CEP.';});
 })();
 
-// simulador do visor
-(function(){
-  const D={
-    carro:{n:'32',ico:'CARRO',t:'<b>Carro de passeio:</b> em geral entre 28 e 35 PSI. O valor exato está na etiqueta da porta do motorista ou no manual.'},
-    suv:{n:'35',ico:'SUV',t:'<b>SUV e picape:</b> em geral entre 32 e 40 PSI, maior com o carro carregado. Confira a etiqueta da porta.'},
-    moto:{n:'33',ico:'MOTO',t:'<b>Moto:</b> em geral entre 28 e 36 PSI, com o traseiro um pouco mais cheio. Veja o manual da moto.'},
-    bike:{n:'60',ico:'BIKE',t:'<b>Bicicleta:</b> de 30 a 50 PSI na mountain bike e até 110 PSI na speed. A faixa vem escrita na lateral do pneu.'},
-    bola:{n:'9',ico:'BOLA',t:'<b>Bola:</b> futebol e vôlei ficam entre 4 e 11 PSI. Use o bico de agulha e vá aos poucos.'}
-  };
-  const lcd=document.getElementById('lcd'),ico=document.getElementById('lcd-ico'),note=document.getElementById('calc-note');
-  const bs=document.querySelectorAll('.veh button');
-  const go=(k,anim)=>{const d=D[k];ico.textContent=d.ico;note.innerHTML=d.t;
-    bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));
-    const end=+d.n;if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){lcd.textContent=end;return;}
-    let v=0;const st=performance.now(),dur=900;
-    (function f(now){const p=Math.min(1,(now-st)/dur);v=Math.round(end*(1-Math.pow(1-p,3)));lcd.textContent=v;if(p<1)requestAnimationFrame(f);})(st);};
-  bs.forEach(b=>b.onclick=()=>{go(b.dataset.v,true);dataLayer.push({event:'simulador',tipo:b.dataset.v});});
-  go('carro',false);
-  new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){go('carro',true);ob.disconnect();}}),{threshold:.5}).observe(document.querySelector('.device'));
-})();
 
 // barra fixa de compra no celular
 (function(){
