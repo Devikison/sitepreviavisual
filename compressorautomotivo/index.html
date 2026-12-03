@@ -691,6 +691,9 @@ footer{background:#fff}
 .rv-count{font-size:14px;font-weight:600;color:var(--txt-2);min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
 @media (max-width:900px){.rv-card{flex-basis:calc((100% - 16px)/2)}}
 @media (max-width:600px){.rv-card{flex-basis:86%}}
+
+/* proteção das imagens: sem arrastar e sem menu de salvar no toque longo */
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body ontouchstart="">
@@ -1228,6 +1231,12 @@ footer{background:#fff}
   pv.onclick=()=>t.scrollBy({left:-step()*per(),behavior:'smooth'});nx.onclick=()=>t.scrollBy({left:step()*per(),behavior:'smooth'});
   t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click();}if(e.key==='ArrowLeft'){e.preventDefault();pv.click();}});
   let k;t.addEventListener('scroll',()=>{clearTimeout(k);k=setTimeout(upd,60)},{passive:true});addEventListener('resize',upd);upd();})();
+
+// proteção das imagens: bloqueia botão direito, arrastar e atalho de salvar
+(function(){const isImg=e=>e.target&&e.target.closest&&e.target.closest('img,picture,.stage,.lb,.thumbs');
+  document.addEventListener('contextmenu',e=>{if(isImg(e))e.preventDefault();});
+  document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S'))e.preventDefault();});})();
 </script>
 </body>
 </html>
