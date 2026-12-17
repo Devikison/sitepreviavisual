@@ -7,6 +7,8 @@
   var CONFIG = {
     ga4: (window.LOJA||{}).ga4||"",        // ex.: "G-XXXXXXXXXX"
     metaPixel: (window.LOJA||{}).metaPixel||"",  // ex.: "123456789012345"
+    utmify: !!(window.LOJA||{}).utmify,             // script de UTMs da Utmify
+    utmifyPixel: (window.LOJA||{}).utmifyPixel||"", // pixel criado na Utmify: ele já dispara o da Meta
     vercelAnalytics: false
   };
 
@@ -22,9 +24,10 @@
     return value;
   }
 
-  function addScript(src) {
+  function addScript(src, attrs) {
     var s = document.createElement("script");
     s.async = true; s.src = src;
+    (attrs || []).forEach(function (a) { s.setAttribute(a, ""); });
     document.head.appendChild(s);
   }
 
@@ -40,7 +43,13 @@
       window.gtag("js", new Date());
       window.gtag("config", CONFIG.ga4, { anonymize_ip: true });
     }
-    if (CONFIG.metaPixel) {
+    if (CONFIG.utmify) addScript("https://cdn.utmify.com.br/scripts/utms/latest.js", ["data-utmify-prevent-xcod-sck", "data-utmify-prevent-subids"]);
+    if (CONFIG.utmifyPixel) {
+      window.pixelId = CONFIG.utmifyPixel;
+      addScript("https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    }
+    /* só um dos dois pixels, para a Meta não contar cada visita em dobro */
+    if (CONFIG.metaPixel && !CONFIG.utmifyPixel) {
       /* código padrão do Meta Pixel */
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
       window.fbq("init", CONFIG.metaPixel);
