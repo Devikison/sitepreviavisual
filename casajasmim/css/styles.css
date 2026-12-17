@@ -157,7 +157,7 @@ select,.form input,.form textarea{min-height:50px;background:#FFFDF8;border:2px 
 /* página do produto */
 .pdp{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,80px);align-items:start;padding-bottom:var(--s-7)}
 .gal__g{border-radius:0 110px 0 110px;overflow:hidden;background:var(--creme-2)}.gal__g img{width:100%;height:min(690px,calc(100dvh - 260px));min-height:420px;object-fit:cover}
-.gal__m{display:flex;gap:12px;margin-top:14px}.gal__m button{width:84px;height:84px;border-radius:var(--petala-p);overflow:hidden;opacity:.65;transition:opacity .3s}.gal__m button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 3px var(--verde);padding:3px}.gal__m img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.gal__m{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.gal__m button{width:84px;height:84px;border-radius:var(--petala-p);overflow:hidden;opacity:.65;transition:opacity .3s}.gal__m button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 3px var(--verde);padding:3px}.gal__m img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .comprar{display:grid;gap:var(--s-4);position:sticky;top:150px}.comprar h1{font-size:clamp(1.8rem,2.9vw,2.6rem)}.comprar__r{font-size:1.15rem}.comprar>.preco strong{font-size:2rem}
 .comprar form{display:grid;gap:var(--s-4)}.ops legend{font-weight:700;margin-bottom:10px}.ops>div{display:flex;gap:10px;flex-wrap:wrap}.ops label{position:relative}
 .ops span{display:grid;place-items:center;min-height:50px;min-width:84px;padding:0 20px;background:var(--creme-2);border-radius:var(--petala-p);font-weight:700;transition:background .3s,color .3s}.ops :checked+span{background:var(--verde);color:var(--creme)}@media(hover:hover){.ops input:not(:checked):hover+span{background:var(--salvia-c)}}
@@ -266,3 +266,5 @@ html:has(dialog[open]){overflow:hidden}html:has(dialog[open]) body{padding-right
   .sobre__g{text-align:center}.pets{text-align:center}.form .btn{justify-self:stretch}
   .rodape__m{justify-items:center;text-align:center;max-width:none}.rodape__b{flex-direction:column}.rodape__f{text-align:center}.pag{justify-content:center}
 }
+.volt .preco s{color:var(--creme);opacity:.85}
+@media(max-width:900px){.gal__m{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gal__m button{width:auto;height:auto;aspect-ratio:1}}
