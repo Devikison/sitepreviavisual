@@ -81,13 +81,26 @@
     evento('add_to_cart', 'AddToCart', { currency: 'BRL', value: p.preco * q, items: [{ item_id: id, item_name: p.nome, price: p.preco, quantity: q }] });
   }
 
-  /* ---------- finalizar: link da Zedy por produto; vários itens seguem pelo WhatsApp ---------- */
+  /* ---------- finalizar: a ponte cria um pagamento com a sacola inteira; sem ela, link por produto ou WhatsApp ---------- */
   function avisar(t, x) { const d = $('#aviso'); $$('dialog[open]').forEach(o => o.close()); $('h2', d).textContent = t; $('p', d).textContent = x; d.showModal(); }
   function comUtm(u) { const a = new URL(u); new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_|clid$/.test(k)) a.searchParams.set(k, v); }); try { Object.entries(JSON.parse(sessionStorage.getItem('site-utm-v1') || '{}')).forEach(([k, v]) => { if (!a.searchParams.has(k)) a.searchParams.set(k, v); }); } catch { /* sem dados */ } return a.href; }
   /* checkout no cadastro: "https://..." ou, com opções, {"127 V":"https://...","220 V":"https://..."} */
   const linkDe = (p, op) => typeof p.checkout === 'string' ? p.checkout : (p.checkout || {})[op] || '';
-  function finalizar(lista) {
+  const varianteDe = i => { const z = prod(i.id).zedy; return Number.isSafeInteger(z) ? z : (z || {})[i.op] || 0; };
+  let indo = false;
+  const esperar = (bt, v) => { indo = v; if (!bt) return; if (v) { bt.dataset.txt = bt.textContent; bt.textContent = 'Abrindo o pagamento'; } else if (bt.dataset.txt) { bt.textContent = bt.dataset.txt; delete bt.dataset.txt; } bt.classList.toggle('espera', v); bt.setAttribute('aria-disabled', v); };
+  async function pelaPonte(lista, bt) {
+    esperar(bt, true); falar('Abrindo o pagamento.');
+    try {
+      const r = await fetch(L.ponte, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ items: lista.map(i => ({ variantId: varianteDe(i), quantity: i.q })) }) });
+      const { url } = await r.json(); if (!r.ok || !/^https:\/\//.test(url)) throw 0;
+      location.href = comUtm(url); addEventListener('pageshow', () => esperar(bt, false), { once: true });
+    } catch { esperar(bt, false); avisar('O pagamento não abriu', 'Sua sacola continua guardada. Confira a internet e tente de novo em instantes.'); }
+  }
+  function finalizar(lista, bt) {
+    if (indo || !lista.length) return;
     evento('begin_checkout', 'InitiateCheckout', { currency: 'BRL', value: lista.reduce((t, i) => t + prod(i.id).preco * i.q, 0), items: lista.map(i => ({ item_id: i.id, item_name: prod(i.id).nome, price: prod(i.id).preco, quantity: i.q })) });
+    if (L.ponte && lista.every(varianteDe)) { pelaPonte(lista, bt); return; }
     const u = lista.length === 1 && lista[0].q === 1 && linkDe(prod(lista[0].id), lista[0].op);
     if (u) { location.href = comUtm(u); return; }
     if (L.whatsapp) {
@@ -120,7 +133,7 @@
       desfeito = null; i.q = Math.min(99, i.q + +m); salvar(); focar(cx, `[data-m="${m}"][data-k="${k}"]`); falar(`Quantidade ${i.q}. ${resumoFalado()}`);
     }
     else if ((b = a('[data-tira]'))) tirar(+b.dataset.tira, b.closest('[data-sacola]'));
-    else if (a('[data-finaliza]')) finalizar(sac);
+    else if ((b = a('[data-finaliza]'))) finalizar(sac, b);
   });
 
   /* ---------- busca ---------- */
@@ -203,7 +216,7 @@
     f.addEventListener('change', e => { const o = e.target.closest('.ops'); if (o) $('.erro', o).hidden = true; });
     const levar = () => { const o = opcao(); if (o !== null) { por(id, o, n); abrir('sacola'); entrou(id); } };
     f.addEventListener('submit', e => { e.preventDefault(); levar(); });
-    const ja = $('[data-ja]'); if (ja) ja.addEventListener('click', () => { const o = opcao(); if (o !== null) finalizar([{ id, op: o, q: n }]); });
+    const ja = $('[data-ja]'); if (ja) ja.addEventListener('click', () => { const o = opcao(); if (o !== null) finalizar([{ id, op: o, q: n }], ja); });
     const bar = $('.barra'); if (bar) { $('[data-barra]').addEventListener('click', levar); new IntersectionObserver(([x]) => bar.classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 0)).observe($('.comprar__b')); }
   }
 

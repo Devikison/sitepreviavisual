@@ -29,6 +29,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:var(--petala-p);background:var(--verde);color:var(--creme);font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;text-align:center;white-space:nowrap;transition:background .35s var(--ease),color .35s var(--ease),border-radius .5s var(--ease),transform .2s}
 .btn--ouro{background:var(--ouro);color:var(--tinta)}.btn--claro{background:var(--salvia-c)}.btn--claro{color:var(--verde)}
 .btn:active{transform:scale(.97)}
+.btn.espera{cursor:progress;opacity:.82}.btn.espera::after{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid;border-right-color:transparent;animation:gira .9s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
 @media(hover:hover){.btn:hover{background:var(--verde-2);border-radius:16px 0 16px 0}.btn--ouro:hover{background:var(--ouro-2)}.btn--claro:hover{background:var(--verde);color:var(--creme)}}
 .lk{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--ouro)}
 .lk .ic{transition:transform .5s var(--ease)}@media(hover:hover){.lk:hover .ic{transform:translateX(6px)}}
